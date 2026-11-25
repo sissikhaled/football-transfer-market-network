@@ -44,4 +44,20 @@ pip install -e .
 jupyter lab
 ```
 
-Then run the notebooks in order.
+Then run the notebooks in order (each also runs headless: `jupyter nbconvert --to notebook --execute --inplace notebooks/0X_*.ipynb`).
+
+Rebuild the slides from the figures:
+
+```bash
+python slides/build_slides.py
+```
+
+## Main results
+
+| | Finding |
+|---|---|
+| **RQ1** | Paid volume €2.7bn → €10.9bn per season. Money spread over more clubs (top-10 share 40% → 27%) but concentrated in one league (Premier League ≈ 35% of spending; all 20 PL clubs > €50m in 2025/26). Heavy-tailed (log-normal, not power law), weak small world, weak communities that big fees cross. |
+| **RQ2** | Four roles from network position: Core hub, Mid-market trader, Talent exporter, Pure buyer (k-means, ARI ≈ 0.92–0.94). Roles follow tiers (Cramér's V 0.37) but change: 33 of 46 pure buyers become traders or hubs. Brokers are non-Big-5 developing clubs. |
+| **RQ3** | Same-country trade is 4.8× the null (3.5× by fee), slowly declining. Future links are predictable from the past network (AUC 0.91, AP 27× random). Proximity and size predict most on their own; homophily is the irreplaceable driver; the prestige gap adds nothing. |
+
+Likely questions and answers for the Q&A: [docs/qa_prep.md](docs/qa_prep.md). Data cleaning decisions: [docs/data_quality.md](docs/data_quality.md).

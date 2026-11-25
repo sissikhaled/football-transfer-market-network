@@ -28,11 +28,11 @@ These resources are intended as starting points rather than a restrictive list. 
 
 | Requirement | How it is addressed | Where |
 |---|---|---|
-| ~10-minute presentation with slides | ~11-slide `.pptx` with speaker notes timed to ~10 min | `slides/` |
+| ~10-minute presentation with slides | 14-slide `.pptx` (+1 backup references slide) with speaker notes timed to ~9.5 min | `slides/transfer_network.pptx`, built by `slides/build_slides.py` |
 | Objectives | Three research questions (RQ1–RQ3, see README) | `README.md`, slide 2 |
-| Theoretical background | Directed weighted graphs, ranking (PageRank/HITS), betweenness & weak ties, homophily, Erdős–Rényi null model, power laws, small world, community detection, edge prediction | slides 5–8, `docs/qa_prep.md` |
-| Methodology | Documented per phase in notebooks and `src/transfer_network/` | `notebooks/` |
-| Main results | RQ1 structural change, RQ2 club roles, RQ3 drivers | slides 6–8 |
+| Theoretical background | Directed weighted graphs, ranking (PageRank/HITS), betweenness & weak ties, homophily, Erdős–Rényi null model, power laws, small world, community detection, edge prediction | slide 5, `docs/qa_prep.md` |
+| Methodology | Pipeline and null-model safeguards on slide 6; documented per phase in notebooks and `src/transfer_network/` | slides 3–4, 6, `notebooks/` |
+| Main results | RQ1 structural change, RQ2 club roles, RQ3 drivers; conclusions | slides 7–12, 14 |
 | Q&A: explain choices & implementation | Q&A crib sheet covering every methodological choice | `docs/qa_prep.md` |
 | Research-question driven, not just metrics | Each metric is tied to a specific RQ and interpreted | notebooks 03–05 |
 | Domain knowledge / plausibility | Sanity checks against well-known transfers and market events (COVID, recent spending surges) | notebooks 02–03 |

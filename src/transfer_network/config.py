@@ -16,3 +16,11 @@ ERAS = {
     "COVID 2019/20-2021/22": (2019, 2021),
     "recent 2022/23-2025/26": (2022, 2025),
 }
+
+# Readable names for the 14 core leagues (Transfermarkt competition codes), used in figures.
+LEAGUE_NAMES = {
+    "GB1": "Premier League", "ES1": "LaLiga", "IT1": "Serie A", "L1": "Bundesliga", "FR1": "Ligue 1",
+    "PO1": "Liga Portugal", "NL1": "Eredivisie", "BE1": "Belgian Pro League", "TR1": "Süper Lig",
+    "RU1": "Russian PL", "UKR1": "Ukrainian PL", "GR1": "Greek Super League", "SC1": "Scottish Prem.",
+    "DK1": "Danish Superliga",
+}
