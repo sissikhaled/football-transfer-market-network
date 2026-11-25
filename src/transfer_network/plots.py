@@ -23,6 +23,27 @@ CAT = ["#2a78d6", "#eb6834", "#1baf7a"]
 NEUTRAL = "#a3a29c"  # reference / null-model marks
 
 
+def share_heatmap(ax, matrix: pd.DataFrame, title: str, xlabel: str = "", ylabel: str = "",
+                  value_fmt=lambda v: f"{v:.0%}", counts: pd.DataFrame | None = None):
+    """Linear sequential heatmap (blue ramp) with a label in every cell.
+    If `counts` is given, cells show the count and colour shows the (row) share."""
+    vals = matrix.to_numpy(dtype=float)
+    ax.imshow(vals, cmap=SEQ_BLUE, vmin=0, vmax=max(vals.max(), 1e-9), aspect="auto")
+    ax.set_xticks(range(matrix.shape[1]), matrix.columns, rotation=30, ha="right")
+    ax.set_yticks(range(matrix.shape[0]), matrix.index)
+    ax.set_xlabel(xlabel); ax.set_ylabel(ylabel)
+    ax.set_title(title, loc="left", fontsize=10.5)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.tick_params(length=0)
+    vmax = max(vals.max(), 1e-9)
+    for i in range(vals.shape[0]):
+        for j in range(vals.shape[1]):
+            txt = str(int(counts.iat[i, j])) if counts is not None else value_fmt(vals[i, j])
+            ax.text(j, i, txt, ha="center", va="center", fontsize=8.5,
+                    color="white" if vals[i, j] / vmax > 0.55 else INK)
+
+
 def lines(ax, data: dict[str, "pd.Series"], title: str, ylabel: str = "", fmt=None,
           ref: "pd.Series | None" = None, ref_label: str = "", ref_band: "pd.Series | None" = None):
     """Up to 3 series as 2px lines with markers and direct end labels; optional grey reference
