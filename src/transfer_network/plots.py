@@ -18,6 +18,34 @@ INK_2 = "#52514e"
 GRID = "#e4e3df"
 BLUE_RAMP = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
 SEQ_BLUE = LinearSegmentedColormap.from_list("seq_blue", BLUE_RAMP)
+# Categorical slots in fixed order (validated palette). Max 3 series per panel for all-pairs safety.
+CAT = ["#2a78d6", "#eb6834", "#1baf7a"]
+NEUTRAL = "#a3a29c"  # reference / null-model marks
+
+
+def lines(ax, data: dict[str, "pd.Series"], title: str, ylabel: str = "", fmt=None,
+          ref: "pd.Series | None" = None, ref_label: str = "", ref_band: "pd.Series | None" = None):
+    """Up to 3 series as 2px lines with markers and direct end labels; optional grey reference
+    series (e.g. a null model) with a ±band. Season starts on the x axis, shown as '15/16'."""
+    for i, (label, s) in enumerate(data.items()):
+        ax.plot(s.index, s.values, color=CAT[i], lw=2, marker="o", ms=4, label=label)
+        ax.annotate(label, (s.index[-1], s.values[-1]), xytext=(6, 0), textcoords="offset points",
+                    va="center", fontsize=8.5, color=INK_2)
+    if ref is not None:
+        ax.plot(ref.index, ref.values, color=NEUTRAL, lw=2, ls="--", label=ref_label)
+        if ref_band is not None:
+            ax.fill_between(ref.index, ref - ref_band, ref + ref_band, color=NEUTRAL, alpha=0.25, lw=0)
+        ax.annotate(ref_label, (ref.index[-1], ref.values[-1]), xytext=(6, 0), textcoords="offset points",
+                    va="center", fontsize=8.5, color=INK_2)
+    seasons = list(next(iter(data.values())).index)
+    ax.set_xticks(seasons[::2], [f"{str(s)[2:]}/{str(s + 1)[2:]}" for s in seasons[::2]])
+    ax.set_title(title, loc="left", fontsize=10.5)
+    ax.set_ylabel(ylabel)
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    if fmt:
+        ax.yaxis.set_major_formatter(fmt)
+    ax.set_xlim(seasons[0] - 0.3, seasons[-1] + 2.2)  # room for end labels
 
 
 def use_style() -> None:
