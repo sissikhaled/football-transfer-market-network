@@ -16,3 +16,10 @@ __pycache__/
 
 # OS
 .DS_Store
+
+# per-click check copy of the deck
+slides/transfer_network_states.pptx
+
+# Editors and Office lock files
+.idea/
+~$*

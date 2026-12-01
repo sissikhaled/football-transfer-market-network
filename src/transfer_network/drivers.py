@@ -6,10 +6,9 @@ Part A - homophily / assortative mixing
     *at the time of the transfer*. Newman's assortativity coefficient
         r = (Tr e - ||e^2||) / (1 - ||e^2||)
     is 1 if all trade is within groups, 0 if mixing is random given group sizes.
-    Null model ("stub matching"): within each season, the buying club of every transfer is
-    shuffled. Every club keeps its number of purchases and sales, the fee stays on its
-    transfer, but who-buys-from-whom is random. Observed within-group share is compared with
-    the null distribution.
+    Random baseline: within each season, the buying club of every transfer is shuffled.
+    Every club keeps its number of purchases and sales, the fee stays on its transfer, but
+    who-buys-from-whom is random. The real within-group share is compared with the shuffled one.
 
 Part B - edge prediction (temporal split, no leakage)
     Candidate pairs: ordered pairs (u, v) of clubs active in the feature window.
@@ -17,15 +16,13 @@ Part B - edge prediction (temporal split, no leakage)
     Training : features from 2015/16-2018/19, labels from 2019/20-2021/22
     Testing  : features from 2015/16-2021/22, labels from 2022/23-2025/26
     Features are computed only from the feature window.
+    Model: logistic regression on all candidate pairs.
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 import networkx as nx
-import scipy.sparse as sp
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.inspection import permutation_importance
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.pipeline import make_pipeline
@@ -69,7 +66,7 @@ def shuffle_buyers(df: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
 
 def homophily_test(df: pd.DataFrame, attr: str, weight: str | None = None, reps: int = 200,
                    seed: int = SEED) -> dict:
-    """Observed vs null within-group share and assortativity for one attribute."""
+    """Real vs randomly shuffled within-group share, and assortativity r, for one attribute."""
     rng = np.random.default_rng(seed)
     obs_share = within_share(df, attr, weight)
     obs_r = assortativity(mixing_matrix(df, attr, weight))
@@ -83,9 +80,8 @@ def homophily_test(df: pd.DataFrame, attr: str, weight: str | None = None, reps:
         "attr": attr, "weighted": weight is not None,
         "within_obs": obs_share, "within_null": null_share.mean(), "within_null_sd": null_share.std(),
         "ratio": obs_share / null_share.mean(),
-        "r_obs": obs_r, "r_null": null_r.mean(), "r_null_sd": null_r.std(),
-        "z": (obs_r - null_r.mean()) / null_r.std(),
-        "p_value": (np.sum(null_r >= obs_r) + 1) / (reps + 1),
+        "r_obs": obs_r, "r_null": null_r.mean(),
+        "share_of_shuffles_reaching_real": float(np.mean(null_share >= obs_share)),
     }
 
 
@@ -94,14 +90,13 @@ def homophily_test(df: pd.DataFrame, attr: str, weight: str | None = None, reps:
 FEATURES = [
     "same_country", "same_league", "same_tier",
     "past_fee_log", "past_count", "reverse_tie",
-    "common_neighbours", "jaccard", "adamic_adar", "pref_attachment_log",
+    "common_neighbours", "pref_attachment_log",
     "seller_received_log", "buyer_spent_log", "pagerank_gap",
 ]
 FEATURE_LABELS = {
     "same_country": "same country", "same_league": "same league", "same_tier": "same tier",
     "past_fee_log": "past fee u→v (log)", "past_count": "past transfers u→v",
     "reverse_tie": "past tie v→u", "common_neighbours": "common neighbours",
-    "jaccard": "Jaccard", "adamic_adar": "Adamic–Adar",
     "pref_attachment_log": "preferential attachment (log)",
     "seller_received_log": "seller's sales (log €)", "buyer_spent_log": "buyer's spending (log €)",
     "pagerank_gap": "prestige gap (log PR buyer / seller)",
@@ -121,12 +116,7 @@ def pair_features(G: nx.DiGraph) -> tuple[pd.DataFrame, list]:
     Cn = nx.to_scipy_sparse_array(G, nodelist=nodes, weight="count", format="csr")
     A = (W > 0).astype(float)
     U = ((A + A.T) > 0).astype(float)
-    deg = np.asarray(U.sum(axis=1)).ravel()
-    cn = (U @ U).toarray()
-    union = deg[:, None] + deg[None, :] - cn
-    jac = np.divide(cn, union, out=np.zeros_like(cn), where=union > 0)
-    inv_log = np.where(deg > 1, 1 / np.log(np.maximum(deg, 2)), 0.0)
-    aa = (U @ sp.diags(inv_log) @ U).toarray()
+    cn = (U @ U).toarray()                      # number of shared trading partners
     out_deg = np.asarray(A.sum(axis=1)).ravel()
     in_deg = np.asarray(A.sum(axis=0)).ravel()
     received = np.asarray(W.sum(axis=1)).ravel()
@@ -150,8 +140,6 @@ def pair_features(G: nx.DiGraph) -> tuple[pd.DataFrame, list]:
         "past_count": Cd[ui, vi].astype(np.float32),
         "reverse_tie": (Wd[vi, ui] > 0).astype(np.int8),
         "common_neighbours": cn[ui, vi].astype(np.float32),
-        "jaccard": jac[ui, vi].astype(np.float32),
-        "adamic_adar": aa[ui, vi].astype(np.float32),
         "pref_attachment_log": np.log1p(out_deg[ui] * in_deg[vi]).astype(np.float32),
         "seller_received_log": np.log1p(received[ui] / 1e6).astype(np.float32),
         "buyer_spent_log": np.log1p(spent[vi] / 1e6).astype(np.float32),
@@ -166,23 +154,9 @@ def label_pairs(F: pd.DataFrame, target: pd.DataFrame) -> np.ndarray:
     return np.fromiter(((u, v) in pos for u, v in zip(F["u"], F["v"])), dtype=np.int8, count=len(F))
 
 
-def sample_training(F: pd.DataFrame, y: np.ndarray, neg_per_pos: int = 20, seed: int = SEED):
-    """All positives + random negatives (case-control sampling keeps training fast).
-    Ranking metrics (AUC, AP on the full test set) are unaffected by this rebalancing."""
-    rng = np.random.default_rng(seed)
-    pos = np.where(y == 1)[0]
-    neg = np.where(y == 0)[0]
-    neg = rng.choice(neg, min(len(neg), neg_per_pos * len(pos)), replace=False)
-    idx = np.concatenate([pos, neg])
-    return F.iloc[idx], y[idx]
-
-
-def models() -> dict:
-    return {
-        "logistic regression": make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, C=1.0)),
-        "random forest": RandomForestClassifier(n_estimators=400, min_samples_leaf=20, n_jobs=-1,
-                                                random_state=SEED),
-    }
+def model():
+    """Logistic regression on standardised features (each feature rescaled to mean 0, sd 1)."""
+    return make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
 
 
 def precision_at_k(y: np.ndarray, score: np.ndarray, k: int) -> float:
@@ -198,22 +172,19 @@ def evaluate(y: np.ndarray, score: np.ndarray, k: int) -> dict:
 FEATURE_GROUPS = {
     "Homophily (same country / league / tier)": ["same_country", "same_league", "same_tier"],
     "Tie history (past deals, either direction)": ["past_fee_log", "past_count", "reverse_tie"],
-    "Network proximity (shared partners)": ["common_neighbours", "jaccard", "adamic_adar"],
+    "Network proximity (shared partners)": ["common_neighbours"],
     "Activity / size (rich-get-richer)": ["pref_attachment_log", "seller_received_log", "buyer_spent_log"],
     "Prestige gap (PageRank)": ["pagerank_gap"],
 }
 
 
-def group_ablation(F_train: pd.DataFrame, y_train: np.ndarray, F_test: pd.DataFrame, y_test: np.ndarray,
-                   model_name: str = "logistic regression", k: int = 1000) -> pd.DataFrame:
+def group_ablation(F_train: pd.DataFrame, y_train: np.ndarray, F_test: pd.DataFrame, y_test: np.ndarray) -> pd.DataFrame:
     """Average precision on the test window for: all features, each group alone, all minus each group.
-    'drop' = how much AP is lost without the group (unique contribution);
-    'alone' = how much the group achieves by itself (total association)."""
-    Xs, ys = sample_training(F_train[FEATURES], y_train)
+    'without' = how much AP is lost when the group is removed (what only this group knows);
+    'alone' = how much the group achieves by itself."""
 
     def ap(cols):
-        m = models()[model_name]
-        m.fit(Xs[cols], ys)
+        m = model().fit(F_train[cols], y_train)
         return average_precision_score(y_test, m.predict_proba(F_test[cols])[:, 1])
 
     full = ap(FEATURES)
@@ -225,10 +196,3 @@ def group_ablation(F_train: pd.DataFrame, y_train: np.ndarray, F_test: pd.DataFr
     out["AP_drop_without"] = full - out["AP_without"]
     out.attrs["AP_full"] = full
     return out
-
-
-def importance(model, X: pd.DataFrame, y: np.ndarray, reps: int = 5, seed: int = SEED) -> pd.DataFrame:
-    r = permutation_importance(model, X, y, scoring="average_precision", n_repeats=reps,
-                               random_state=seed, n_jobs=-1)
-    return pd.DataFrame({"mean": r.importances_mean, "std": r.importances_std},
-                        index=X.columns).sort_values("mean", ascending=False)

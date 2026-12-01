@@ -28,11 +28,11 @@ These resources are intended as starting points rather than a restrictive list. 
 
 | Requirement | How it is addressed | Where |
 |---|---|---|
-| ~10-minute presentation with slides | 14-slide `.pptx` (+1 backup references slide) with speaker notes timed to ~9.5 min | `slides/transfer_network.pptx`, built by `slides/build_slides.py` |
+| ~10-minute presentation with slides | 9-slide `.pptx`, one slide per chapter (intro, RQ1 ×3, RQ2 ×2, RQ3, close), built around one picture (the transfer ladder); each slide plays its parts click by click and speaker notes timed to ~10 min | `slides/transfer_network.pptx`, built by `slides/build_slides.py` |
 | Objectives | Three research questions (RQ1–RQ3, see README) | `README.md`, slide 2 |
-| Theoretical background | Directed weighted graphs, ranking (PageRank/HITS), betweenness & weak ties, homophily, Erdős–Rényi null model, power laws, small world, community detection, edge prediction | slide 5, `docs/qa_prep.md` |
-| Methodology | Pipeline and null-model safeguards on slide 6; documented per phase in notebooks and `src/transfer_network/` | slides 3–4, 6, `notebooks/` |
-| Main results | RQ1 structural change, RQ2 club roles, RQ3 drivers; conclusions | slides 7–12, 14 |
+| Theoretical background | Directed weighted graphs, Erdős–Rényi random graphs and small world, community detection (Louvain), ranking (PageRank), betweenness & weak ties, homophily, edge prediction | slide 2, last part (theory in plain words), each idea reused on its result slide, `docs/qa_prep.md` |
+| Methodology | Network construction (slide 2), random-baseline comparisons (slides 3 and 8); documented per phase in notebooks and `src/transfer_network/` | slides 2, 3, `notebooks/` |
+| Main results | RQ1 who profits / inequality / Saudi, RQ2 roles and middlemen (Dortmund), RQ3 drivers; conclusions | slides 3–9 |
 | Q&A: explain choices & implementation | Q&A crib sheet covering every methodological choice | `docs/qa_prep.md` |
 | Research-question driven, not just metrics | Each metric is tied to a specific RQ and interpreted | notebooks 03–05 |
 | Domain knowledge / plausibility | Sanity checks against well-known transfers and market events (COVID, recent spending surges) | notebooks 02–03 |

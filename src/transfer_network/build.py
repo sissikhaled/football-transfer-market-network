@@ -8,7 +8,6 @@ Conventions (used in every later phase):
     weight = total fee in €, count = number of transfers, share = weight / total fee of the graph.
 * League network: the same transfers aggregated to league -> league using the league each club
   had *at the time of the transfer*. Self-loops = domestic trade within a league.
-* All-moves network (robustness): every move incl. loans/free/undisclosed, weight = count.
 """
 from __future__ import annotations
 
@@ -62,18 +61,15 @@ def node_table(df: pd.DataFrame) -> pd.DataFrame:
     return long.groupby("club_id")[["season"] + NODE_ATTRS].apply(modal)
 
 
-def club_graph(df: pd.DataFrame, paid_only: bool = True) -> nx.DiGraph:
-    """Directed club network. paid_only=False gives the all-moves robustness network (weight = count)."""
-    d = df[df["is_paid"]] if paid_only else df
+def club_graph(df: pd.DataFrame) -> nx.DiGraph:
+    """Directed, fee-weighted club network of the paid transfers in `df`."""
+    d = df[df["is_paid"]]
     agg = d.groupby(["from_club_id", "to_club_id"]).agg(
-        weight=("transfer_fee", "sum") if paid_only else ("player_id", "size"),
-        count=("player_id", "size"),
-    ).reset_index()
+        weight=("transfer_fee", "sum"), count=("player_id", "size")).reset_index()
     total = agg["weight"].sum()
     agg["share"] = agg["weight"] / total if total else 0.0
 
-    G = nx.DiGraph(kind="club", paid_only=paid_only,
-                   weight_unit="EUR" if paid_only else "moves")
+    G = nx.DiGraph(kind="club", paid_only=True, weight_unit="EUR")
     nodes = node_table(d)
     for cid, row in nodes.iterrows():
         G.add_node(int(cid), **{k: ("" if pd.isna(v) else str(v)) for k, v in row.items()})
@@ -103,16 +99,15 @@ def league_graph(df: pd.DataFrame) -> nx.DiGraph:
 
 
 def build_all(df: pd.DataFrame | None = None, save_gexf: bool = True) -> dict[str, dict[str, nx.DiGraph]]:
-    """Build club (paid), club (all moves) and league networks for every period.
+    """Build the club and league networks (paid transfers) for every period.
 
-    Returns {"club": {period: G}, "club_all_moves": {...}, "league": {...}}.
+    Returns {"club": {period: G}, "league": {period: G}}.
     """
     df = load_clean() if df is None else df
-    out: dict[str, dict[str, nx.DiGraph]] = {"club": {}, "club_all_moves": {}, "league": {}}
+    out: dict[str, dict[str, nx.DiGraph]] = {"club": {}, "league": {}}
     for name, (a, b) in periods().items():
         w = window(df, a, b)
-        out["club"][name] = club_graph(w, paid_only=True)
-        out["club_all_moves"][name] = club_graph(w, paid_only=False)
+        out["club"][name] = club_graph(w)
         out["league"][name] = league_graph(w)
     if save_gexf:
         GRAPH_DIR.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,16 @@
-# The Global Football Transfer Market as a Network (2015/16 – 2025/26)
+# The Transfer Ladder: the global football transfer market as a network (2015/16 – 2025/26)
 
 Course project for **Social and Technological Networks**. Course requirements: [REQUIREMENTS.md](REQUIREMENTS.md).
+
+**In one sentence:** the market works like a ladder of leagues. Players climb towards England, the money falls back down, and the middle rungs (Portugal, the Netherlands, Belgium; clubs like Benfica, Ajax and Salzburg) catch most of it.
+
+| | |
+|---|---|
+| Network | 10,709 paid transfers between 1,476 clubs, €69.4bn in fees, 11 seasons |
+| Who pays | England: −€5.0bn net in 2022–26 |
+| Who earns | the "stepping-stone" leagues: +€3.3bn net in 2022–26 |
+| Middlemen | today's highest-betweenness clubs are selling clubs, earning +€54m (median) vs +€11m for other clubs |
+| Prediction | of the model's 1,000 most likely new trading pairs, 261 really traded: 71× better than guessing |
 
 We model the transfer market as a **directed, fee-weighted network**: nodes are clubs, and an edge `A → B` means a player moved from club A to club B for a fee. Edge weight = total fee paid (€) on that link in the period.
 
@@ -8,8 +18,8 @@ We model the transfer market as a **directed, fee-weighted network**: nodes are 
 
 ## Research questions
 
-1. **RQ1 – Structural change.** How has the market's structure changed since 2015/16? Is money increasingly concentrated in fewer clubs and leagues?
-2. **RQ2 – Club roles.** Which clubs act as buyers, sellers or stepping-stone brokers, how do these roles map onto league tiers, and do clubs change roles over time?
+1. **RQ1 – Who profits?** Who profits from the transfer network, and is it getting more unequal? Did Saudi Pro League spending (2023–) restructure it?
+2. **RQ2 – Club roles.** Which roles do clubs play (buyers, sellers, stepping-stone brokers)? Do selling clubs act as brokers, and does that pay off? (Case study: Borussia Dortmund.)
 3. **RQ3 – Drivers.** Do transfers follow homophily (same league/country/tier), prestige gaps or past ties? Which features best predict who trades with whom?
 
 ## Data
@@ -18,7 +28,7 @@ We model the transfer market as a **directed, fee-weighted network**: nodes are 
 
 Scope decisions:
 - Seasons **2015/16 – 2025/26**.
-- Main network: **paid transfers only** (fee > 0). Loans, free and unknown-fee moves form a separate unweighted robustness network.
+- Network: **paid transfers only** (fee > 0). Loans, free and unknown-fee moves have no price and are left out.
 - Fees compared across seasons as **share of that season's total spend**; raw € kept for headline numbers.
 - Club network + league-level roll-up of the same edges.
 
@@ -30,8 +40,9 @@ data/processed/        cleaned tables (git-ignored)
 src/transfer_network/  reusable code: loading, cleaning, building, metrics, roles, drivers, plots
 notebooks/             01_data → 06_figures, one per project phase
 figures/               exported figures for the slides
-slides/                presentation (.pptx)
-docs/                  Q&A preparation and notes
+slides/                presentation: build_slides.py builds transfer_network.pptx,
+                       make_background.py draws the background picture (assets/)
+docs/                  Q&A preparation, beginner's guide, data-quality notes
 ```
 
 ## Reproduce
@@ -46,18 +57,29 @@ jupyter lab
 
 Then run the notebooks in order (each also runs headless: `jupyter nbconvert --to notebook --execute --inplace notebooks/0X_*.ipynb`).
 
-Rebuild the slides from the figures:
+Rebuild the slides (the background picture first, then the deck):
 
 ```bash
+python slides/make_background.py
 python slides/build_slides.py
 ```
+
+`python slides/build_slides.py --states` writes `slides/transfer_network_states.pptx`, with one static slide per click, which is useful for checking the builds.
+
+## The presentation
+
+`slides/transfer_network.pptx` has 9 slides, one per chapter: the idea, RQ1 (×3), RQ2 (×2), RQ3 and the close. Each slide reveals its parts click by click, with speaker notes timed to about 10 minutes. The whole deck is built in code (python-pptx), so every number on it traces back to the notebooks.
 
 ## Main results
 
 | | Finding |
 |---|---|
-| **RQ1** | Paid volume €2.7bn → €10.9bn per season. Money spread over more clubs (top-10 share 40% → 27%) but concentrated in one league (Premier League ≈ 35% of spending; all 20 PL clubs > €50m in 2025/26). Heavy-tailed (log-normal, not power law), weak small world, weak communities that big fees cross. |
-| **RQ2** | Four roles from network position: Core hub, Mid-market trader, Talent exporter, Pure buyer (k-means, ARI ≈ 0.92–0.94). Roles follow tiers (Cramér's V 0.37) but change: 33 of 46 pure buyers become traders or hubs. Brokers are non-Big-5 developing clubs. |
-| **RQ3** | Same-country trade is 4.8× the null (3.5× by fee), slowly declining. Future links are predictable from the past network (AUC 0.91, AP 27× random). Proximity and size predict most on their own; homophily is the irreplaceable driver; the prestige gap adds nothing. |
+| **RQ1** | Selling leagues earn (Portugal, Netherlands, Belgium, France, Brazil; recently Germany and Spain); England pays about €5bn net in 2022–26. Top club earners: Benfica, Ajax, Salzburg. Saudi clubs spent €1.9bn from 2023 (10% of the market in 2023/24), 77% to Big-5 clubs, but sell almost nothing on; removing them barely changes the structure. Paid volume €2.7bn → €10.9bn per season. Money spread over more clubs (top-10 share 40% → 27%) but concentrated in one league (Premier League ≈ 35% of spending; all 20 PL clubs > €50m in 2025/26). Weak small world compared with an Erdős–Rényi graph of the same size; a one-way market (2–5% reciprocity); Louvain communities barely stronger than in the random graph. |
+| **RQ2** | Four roles from four network features (money volume, buy/sell balance, PageRank, betweenness) with k-means: Core hub, Mid-market trader, Talent exporter, Pure buyer. Roles follow tiers (73% of Core hubs are Big-5) but change: 32 of 43 pure buyers become traders or hubs. Brokers (highest betweenness) moved from rich clubs before COVID to selling clubs today, and now it pays: median net income +€54m vs +€11m for other clubs. Dortmund: ≈ €587m resale profit, but a broker only before COVID. |
+| **RQ3** | Same-country trade is 4.8× a random shuffle (3.5× by fee), slowly declining. Future links are predictable from the past network (logistic regression: AUC 0.91, average precision 27× random). Shared partners and size predict most on their own; homophily is the irreplaceable driver; the prestige gap adds nothing. |
 
-Likely questions and answers for the Q&A: [docs/qa_prep.md](docs/qa_prep.md). Data cleaning decisions: [docs/data_quality.md](docs/data_quality.md).
+Likely questions and answers for the Q&A: [docs/qa_prep.md](docs/qa_prep.md). Plain-language walkthrough: [docs/beginner_guide.md](docs/beginner_guide.md). Data cleaning decisions: [docs/data_quality.md](docs/data_quality.md).
+
+## Licence
+
+The code, notebooks, slides and documents in this repository are released under the [MIT Licence](LICENSE). The transfer data is **not** included: it comes from Transfermarkt via the dcaribou dataset and is subject to its own terms.
