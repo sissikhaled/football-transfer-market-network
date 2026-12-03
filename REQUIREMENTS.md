@@ -28,11 +28,11 @@ These resources are intended as starting points rather than a restrictive list. 
 
 | Requirement | How it is addressed | Where |
 |---|---|---|
-| ~10-minute presentation with slides | 9-slide `.pptx`, one slide per chapter (intro, RQ1 ×3, RQ2 ×2, RQ3, close), built around one picture (the transfer ladder); each slide plays its parts click by click and speaker notes timed to ~10 min | `slides/transfer_network.pptx`, built by `slides/build_slides.py` |
+| ~10-minute presentation with slides | 8-slide `.pptx`, one slide per chapter (cover, idea, network, RQ1, RQ2, RQ2 after COVID, RQ3, close), built around one picture (the transfer ladder); each slide plays its parts click by click and speaker notes timed to ~10 min | `slides/transfer_network.pptx`, built by `slides/build_slides.py` |
 | Objectives | Three research questions (RQ1–RQ3, see README) | `README.md`, slide 2 |
-| Theoretical background | Directed weighted graphs, Erdős–Rényi random graphs and small world, community detection (Louvain), ranking (PageRank), betweenness & weak ties, homophily, edge prediction | slide 2, last part (theory in plain words), each idea reused on its result slide, `docs/qa_prep.md` |
-| Methodology | Network construction (slide 2), random-baseline comparisons (slides 3 and 8); documented per phase in notebooks and `src/transfer_network/` | slides 2, 3, `notebooks/` |
-| Main results | RQ1 who profits / inequality / Saudi, RQ2 roles and middlemen (Dortmund), RQ3 drivers; conclusions | slides 3–9 |
+| Theoretical background | Directed weighted graphs, Erdős–Rényi random graphs and small world, community detection (Louvain), ranking (PageRank), betweenness & weak ties, homophily, edge prediction | each idea is explained where it is used: PageRank and the Erdős–Rényi random network (slide 4), betweenness (slides 5–6), homophily and the 200 shuffles (slide 7); the rest in `docs/qa_prep.md` |
+| Methodology | Network construction and the whole network drawn (slide 3), random-baseline comparisons (slides 4 and 7); documented per phase in notebooks and `src/transfer_network/` | slides 3, 4, 7, `notebooks/` |
+| Main results | RQ1 who sits where and who profits, RQ2 middlemen and the resale business (Dortmund, after COVID), RQ3 drivers; conclusions | slides 4–8 |
 | Q&A: explain choices & implementation | Q&A crib sheet covering every methodological choice | `docs/qa_prep.md` |
 | Research-question driven, not just metrics | Each metric is tied to a specific RQ and interpreted | notebooks 03–05 |
 | Domain knowledge / plausibility | Sanity checks against well-known transfers and market events (COVID, recent spending surges) | notebooks 02–03 |

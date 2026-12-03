@@ -1,4 +1,4 @@
-# The Transfer Ladder: the global football transfer market as a network (2015/16 – 2025/26)
+# The Football Ladder: the transfer market around Europe's top leagues as a network (2015/16 – 2025/26)
 
 Course project for **Social and Technological Networks**. Course requirements: [REQUIREMENTS.md](REQUIREMENTS.md).
 
@@ -6,10 +6,12 @@ Course project for **Social and Technological Networks**. Course requirements: [
 
 | | |
 |---|---|
-| Network | 10,709 paid transfers between 1,476 clubs, €69.4bn in fees, 11 seasons |
+| Network | the 14 top European leagues in the data and every club they trade with: 10,709 paid transfers between 1,476 clubs from 32 countries, €69.4bn in fees, 11 seasons |
+| Who is at the top | PageRank: 6 of the 10 most prestigious clubs in 2022–26 are English (13 of 20); all six biggest league-to-league routes end in the Premier League |
 | Who pays | England: −€5.0bn net in 2022–26 |
 | Who earns | the "stepping-stone" leagues: +€3.3bn net in 2022–26 |
-| Middlemen | today's highest-betweenness clubs are selling clubs, earning +€54m (median) vs +€11m for other clubs |
+| A resale business | 3,698 players bought and later sold on by the same club: €9.5bn more than they cost; stepping-stone clubs get €2.16 back per €1 |
+| Middlemen | today's highest-betweenness clubs are selling clubs, earning +€54m (median) vs +€11m for other clubs; the shift came after COVID |
 | Prediction | of the model's 1,000 most likely new trading pairs, 261 really traded: 71× better than guessing |
 
 We model the transfer market as a **directed, fee-weighted network**: nodes are clubs, and an edge `A → B` means a player moved from club A to club B for a fee. Edge weight = total fee paid (€) on that link in the period.
@@ -57,18 +59,21 @@ jupyter lab
 
 Then run the notebooks in order (each also runs headless: `jupyter nbconvert --to notebook --execute --inplace notebooks/0X_*.ipynb`).
 
-Rebuild the slides (the background picture first, then the deck):
+Rebuild the slides (the two pictures first, then the deck):
 
 ```bash
 python slides/make_background.py
+python slides/make_network_picture.py
 python slides/build_slides.py
 ```
+
+`make_network_picture.py` draws the whole network (every club and link, sized by money) for the deck.
 
 `python slides/build_slides.py --states` writes `slides/transfer_network_states.pptx`, with one static slide per click, which is useful for checking the builds.
 
 ## The presentation
 
-`slides/transfer_network.pptx` has 9 slides, one per chapter: the idea, RQ1 (×3), RQ2 (×2), RQ3 and the close. Each slide reveals its parts click by click, with speaker notes timed to about 10 minutes. The whole deck is built in code (python-pptx), so every number on it traces back to the notebooks.
+`slides/transfer_network.pptx` has 8 slides, one per chapter: the cover, the idea (the ladder and three questions), the network (how it is built, and the whole network in one picture), RQ1 (who sits where: PageRank), RQ2 (the business: betweenness, with Dortmund as the example), RQ2 after COVID (the spending dip season by season, then how the ladder changed, then my reading of why), RQ3 (homophily and prediction) and the close: three network ideas, three answers, then the ladder's punchline. There is no separate theory slide: each network idea (PageRank, betweenness, homophily, the Erdős–Rényi random network) is explained on the part where it produces a finding, told as "using this network idea, I found…". Each slide reveals its parts click by click, with speaker notes timed to about 10 minutes. The whole deck is built in code (python-pptx), so every number on it traces back to the notebooks.
 
 ## Main results
 

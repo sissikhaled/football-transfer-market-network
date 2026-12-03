@@ -1,4 +1,4 @@
-"""Build slides/transfer_network.pptx: "The Transfer Ladder".
+"""Build slides/transfer_network.pptx: "The Football Ladder".
 
 One picture carries the whole talk: a ladder of leagues. Players climb it (towards England),
 the money falls back down, and the question is who catches it. The deck opens and closes on that ladder.
@@ -394,59 +394,79 @@ def finish(c):
 
 
 # ==================================================================================== the slides
+GENERIC_RUNGS = [("The top", "highest prestige: where careers end up"),
+                 ("The big leagues", "strong clubs that buy, and sometimes sell on"),
+                 ("The stepping stones", "where players pass through on the way up"),
+                 ("Where talent starts", "academies and smaller leagues")]
+
+
+def rung_label(c, i, name=None, sub=None, dim=False):
+    n, s = RUNGS[i] if name is None else (name, sub)
+    y = RUNG_Y[i]
+    text(c, LAB_X, y - 0.3, 4.2, 0.4, n, size=19, font=HEAD, italic=True, color=STONE if dim else IVORY)
+    text(c, LAB_X, y + 0.08, 4.2, 0.3, s, size=11.5, color=STONE_DIM if dim else STONE)
+
+
+def tagline(c, label, body, x, y, w, h=0.9, size=15):
+    """'RQ1  The middle rungs profit.' : a small olive label followed by an italic sentence."""
+    text(c, x, y, w, h, [[(label + "  ", {"color": OLIVE, "font": BODY, "size": 11, "italic": False, "spacing": 2}),
+                          (body, {})]], size=size, font=HEAD, italic=True, line=1.05)
+
+
 def s01_cover(c):
-    kicker(c, "Social and Technological Networks · course project", y=2.0)
-    text(c, MX, 2.45, 11.5, 1.4, "The Transfer Ladder", size=72, font=HEAD, italic=True)
-    text(c, MX, 3.85, 6.6, 1.0, "Who profits from football’s €69bn transfer network?", size=24, font=HEAD,
-         italic=True, color=STONE)
+    kicker(c, "Social and Technological Networks", y=2.0)
+    text(c, MX, 2.45, 11.5, 1.4, "The Football Ladder", size=72, font=HEAD, italic=True)
+    text(c, MX, 3.85, 7.6, 1.0, "Who profits from the €69bn transfer market around Europe’s top leagues?", size=24,
+         font=HEAD, italic=True, color=STONE)
     line(c, MX, 5.05, MX + 0.45, 5.05, color=OLIVE, width=2)
     text(c, MX, 5.2, 6, 0.4, "Khaled Elsissi", size=16, color=IVORY, spacing=1)
     text(c, MX, 5.55, 6, 0.4, "Transfermarkt data · 2015/16 – 2025/26", size=13, color=STONE)
     notes(c, """
-[0:00 – 0:12]
-Hello. My project is about the football transfer market, seen as a network.
-And I want to show you that this network has a shape. It is a ladder.
+[0:00 – 0:00]
+Hello. My project looks at the transfer market around Europe's top leagues as a network.
 """)
 
 
 def s02_picture(c):
     kicker(c, "The idea")
     headline(c, "Players climb. Money falls.")
-    ladder(c, arrows=False)
+    ladder(c, arrows=False, labels=False)
+    for i, (n, s) in enumerate(GENERIC_RUNGS):
+        rung_label(c, i, n, s)
     c.click()
     ladder_arrows(c, money=False)
     c.click()
     ladder_arrows(c, players=False)
     c.click()
-    text(c, MX, 3.3, 2.5, 2.2, ["Who catches", "the money on", "the way down?"], size=24, font=HEAD, italic=True,
-         color=OLIVE, line=1.05)
+    text(c, MX, 3.0, 2.6, 2.6, ["Who sits where?", "", "And who catches", "the money on", "the way down?"],
+         size=22, font=HEAD, italic=True, color=OLIVE, line=1.05)
     notes(c, """
 [0:00 – 0:00]
-This is the picture I will keep coming back to: the leagues form a ladder. England at the top, then the rest of the big five, then stepping-stone leagues like Portugal and the Netherlands, and South America at the bottom.
+Picture the transfer market as a ladder. At the top, the clubs where careers end up. Then the big leagues. Then the stepping stones, where players pass through. And at the bottom, where talent starts. I won't say yet who is where.
 [click] Players climb this ladder.
-[click] And the money goes the other way: it falls back down.
-[click] So my main question: who catches the money on the way down?
+[click] And with every step up, the money falls back down.
+[click] So: who sits where, and who catches the money?
 """)
 
 
 def s03_questions(c):
     kicker(c, "Three questions")
     headline(c, "Three questions about the ladder")
-    qs = [("1", "Who profits, and is it getting more unequal?", "And did the new Saudi money change the ladder?"),
-          ("2", "Who are the middlemen, and does it pay?", "Case study: Borussia Dortmund"),
-          ("3", "What makes two clubs trade?", "And can we predict the next deal?")]
+    qs = [("1", "Who sits where on the ladder, and who profits?", "Why can the top pay, and is it getting more unequal?"),
+          ("2", "Is there a business behind the passion?", "Who are the middlemen, and what changed after COVID?"),
+          ("3", "What makes two clubs trade?", "Which patterns repeat, and can we predict the next deal?")]
     for i, (n_, q, sub) in enumerate(qs):
         c.click()
         y = 2.2 + i * 1.45
         text(c, MX, y - 0.1, 0.9, 1.0, n_, size=54, font=HEAD, italic=True, color=OLIVE)
         text(c, MX + 1.0, y, 10.5, 0.6, q, size=28, font=HEAD, italic=True)
-        text(c, MX + 1.0, y + 0.62, 10.5, 0.4, sub, size=15, color=STONE)
+        text(c, MX + 1.0, y + 0.62, 10.8, 0.4, sub, size=15, color=STONE)
     notes(c, """
-[0:47 – 1:13]
-I ask three questions.
-[click] One: who profits, and is it getting more unequal? Here I also look at the Saudi money since 2023.
-[click] Two: who are the middlemen, the clubs that buy and sell on, and does it pay? I look at Dortmund as a case.
-[click] Three: what makes two clubs trade at all, and can we predict the next deal?
+[0:00 – 0:00]
+Three questions.
+[click] Who sits where on the ladder, and who profits?
+[click] Is there a business behind the passion?
+[click] And what makes two clubs trade?
 """)
 
 
@@ -470,46 +490,48 @@ def s04_network(c):
     for i, (v, l) in enumerate([("10,709", "paid transfers"), ("1,476", "clubs"), ("€69.4bn", "in fees"),
                                 ("4×", "bigger market: €2.7bn → €10.9bn a season")]):
         big_stat(c, MX + i * 3.0, 4.85, 2.8, v, l, vsize=36, lsize=14)
-    footnote(c, "Transfermarkt (dcaribou dataset) · 11 seasons, 2015/16 – 2025/26 · only transfers with a fee")
+    footnote(c, "Transfermarkt (dcaribou dataset) · 14 top-flight European leagues and every club they trade with · "
+                "11 seasons, 2015/16 – 2025/26 · only transfers with a fee")
     notes(c, """
 [0:00 – 0:00]
-How do I make this a network?
-[click] Each club is a dot. A transfer is an arrow from the seller to the buyer: it follows the player.
-[click] The fee goes back the other way. So the network is directed, and weighted by the fee.
-[click] Transfermarkt data: eleven seasons, almost eleven thousand paid transfers, fifteen hundred clubs, sixty-nine billion euros. Only transfers with a fee.
+How do I make it a network?
+[click] Each club is a dot, each transfer an arrow from seller to buyer, following the player.
+[click] The fee goes the other way: a directed network, weighted by money.
+[click] Eleven seasons of Transfermarkt data for Europe's top leagues: almost eleven thousand paid transfers, fifteen hundred clubs, sixty-nine billion euros.
 """)
 
 
-def s05_theory(c):
-    kicker(c, "Theory")
-    headline(c, "Six network ideas, in plain words")
-    ideas = [("Random network", "Erdős–Rényi", "Same clubs, same number of transfers, arrows placed at random. My yardstick for “no pattern”."),
-             ("Small world", "Watts–Strogatz", "Only a few steps between any two clubs."),
-             ("Communities", "Louvain", "Groups of clubs that mostly trade with each other."),
-             ("Prestige", "PageRank", "A club matters if clubs that matter sell players to it, like Google ranking pages."),
-             ("Middlemen", "Betweenness · Granovetter", "How often a club sits in between: buys from A, sells to C."),
-             ("Birds of a feather", "Homophily", "Similar clubs trade with each other more than chance predicts.")]
-    cw = (W - 2 * MX - 2 * 0.35) / 3
-    for col in range(3):
-        c.click()
-        for row in range(2):
-            name, tech, body = ideas[col * 2 + row]
-            x, y = MX + col * (cw + 0.35), 2.05 + row * 2.4
-            line(c, x, y, x + cw, y, color=STONE_DIM, width=1)
-            text(c, x, y + 0.2, cw, 0.5, name, size=24, font=HEAD, italic=True)
-            text(c, x, y + 0.78, cw, 0.3, tech.upper(), size=10.5, color=OLIVE, spacing=2)
-            text(c, x, y + 1.15, cw, 1.1, body, size=14, color=STONE, line=1.1)
+def s04b_whole(c):
+    kicker(c, "The whole network")
+    headline(c, "Every paid transfer, all at once")
+    c.click()
+    picture(c, ASSETS / "network_full.png", 4.75, 1.45, 8.3, 5.93)
+    text(c, MX, 2.0, 4.1, 1.6, [[("●  ", {"color": IVORY, "size": 20}), ("a club: the bigger the dot, the more money it moved", {})],
+                                [("—  ", {"color": IVORY, "size": 20}), ("a link: the thicker and brighter, the bigger the fees", {})]],
+         size=15, color=STONE, line=1.1, after=10)
+    c.click()
+    groups = [("England", IVORY), ("Germany · France · Spain · Italy", STONE),
+              ("Portugal · Netherlands · Belgium · Austria · Denmark", OLIVE),
+              ("Brazil · Argentina and South America", RGBColor(0xC9, 0xA8, 0x6A)), ("everyone else", STONE_DIM)]
+    y = 3.55
+    for lab, col in groups:
+        dot(c, MX + 0.1, y + 0.11, 0.17, fill=col)
+        text(c, MX + 0.35, y, 3.6, 0.5, lab, size=12.5, color=IVORY, line=1.0)
+        y += 0.56 if len(lab) > 40 else 0.34
+    c.click()
+    text(c, MX, 5.45, 3.9, 1.3, "The market around Europe's top leagues: 14 leagues in the data, plus every club they "
+         "trade with, from 32 countries.", size=16, font=HEAD, italic=True, color=OLIVE, line=1.1)
+    footnote(c, "Paid transfers 2015/16 – 2025/26 · 1,476 clubs · 9,221 links · €69.4bn · layout: spring (force-directed)")
     notes(c, """
-[0:00 – 0:00]
-Six ideas from the course.
-[click] The Erdős–Rényi random network is my yardstick for "no pattern". A small world means few steps between any two clubs.
-[click] Louvain finds communities. PageRank measures prestige.
-[click] Betweenness finds middlemen, Granovetter's bridges. And homophily: birds of a feather.
+Here is the whole network.
+[click] Every dot is a club, bigger when it moved more money. Every line is a link, thicker when the fees were bigger.
+[click] The colours are country groups.
+[click] This is the market around Europe's top leagues: the fourteen leagues in my data, and every club they trade with. The heavy links knot together in the centre; talent comes in from the edges.
 """)
 
 
 def s06_routes(c):
-    kicker(c, "The top of the ladder")
+    kicker(c, "RQ1 · Who is at the top?")
     headline(c, "All six biggest routes lead to England")
     c.click()
     rows = [("Bundesliga → Premier League", 2.84), ("Ligue 1 → Premier League", 2.65), ("Serie A → Premier League", 2.11),
@@ -517,153 +539,100 @@ def s06_routes(c):
             ("Eredivisie → Premier League", 1.02), ("LaLiga → Serie A", 0.93)]
     hbars(c, MX, 2.05, 3.55, 3.1, rows, 2.84, bar_h=0.4, gap=0.22, fmt=lambda v: f"€{v:.1f}bn",
           colors=[OLIVE] * 6 + [STONE_DIM], label_size=14)
-    footnote(c, "All fees paid along each route between leagues, 2015/16 – 2025/26")
-    for i, (v, l) in enumerate([("€222m", "the record: Neymar, Barcelona → PSG, 2017"),
-                                ("127", "trading partners: Benfica, the best-connected club"),
-                                ("11 players", "Salzburg → Leipzig, €193m. Both owned by Red Bull.")]):
-        c.click()
-        big_stat(c, 9.0, 2.0 + i * 1.55, 3.7, v, l, vsize=36, lsize=14)
+    footnote(c, "All fees paid along each route between leagues, 2015/16 – 2025/26 · PageRank on the 2022–26 network")
+    c.click()
+    text(c, 9.0, 2.0, 3.8, 0.3, "USING PAGERANK", size=10.5, color=OLIVE, spacing=2.5)
+    big_stat(c, 9.0, 2.35, 3.8, "6 of 10", "most prestigious clubs are English (13 of the top 20)", vsize=48)
+    c.click()
+    text(c, 9.0, 4.55, 3.8, 1.4, "England is the top of the ladder.", size=26, font=HEAD, italic=True, color=IVORY, line=1.05)
     notes(c, """
-[0:00 – 0:00]
-Some facts first.
-[click] The six biggest routes between leagues all end in England. German clubs alone sold to England for 2.8 billion.
-[click] The record is Neymar, 222 million.
-[click] The best-connected club is Benfica, with 127 partners.
-[click] And Salzburg sold eleven players to Leipzig: both owned by Red Bull.
+Who is at the top? I followed the money along the links between leagues.
+[click] All six biggest routes end in the Premier League.
+[click] Then I used PageRank, which ranks a club high when important clubs sell to it. Six of the ten most prestigious clubs are English.
+[click] So England is the top of the ladder.
 """)
 
 
 def s07_structure(c):
     kicker(c, "RQ1 · Is it really a ladder?")
-    headline(c, "One ladder, not separate markets")
-    gap = 0.45
-    cw = (W - 2 * MX - 3 * gap) / 4
-    xs = [MX + i * (cw + gap) for i in range(4)]
-    panels = [
-        ("Close", "Any two clubs are about 4 transfers apart, as in a random network: a small world.",
-         (4.34, 4.46, lambda v: f"{v:.1f}")),
-        ("Some triangles", "My partners also trade with each other: more often than at random, but still rare.",
-         (2.6, 0.7, lambda v: f"{v:.1f}")),
-        ("One-way", "Players move up to a club with more prestige (PageRank). Few come back.", None),
-        ("No closed blocks", "Groups found by Louvain are barely more closed than at random.",
-         (0.50, 0.48, lambda v: f"{v:.2f}")),
-    ]
-    for x, (head, body, bars) in zip(xs, panels):
-        c.click()
-        text(c, x, 1.95, cw, 0.5, head, size=24, font=HEAD, italic=True, color=OLIVE)
-        text(c, x, 2.5, cw, 0.9, body, size=12.5, color=STONE, line=1.1)
-        if bars:
-            pair_bars(c, x, 3.95, cw, bars[0], bars[1], bars[2], h=2.0, rnd_label="random")
-        else:
-            big_stat(c, x, 3.55, cw, "55%", "of transfers go up to a club with more prestige (63% of the money)",
-                     vsize=40, lsize=12.5)
-            big_stat(c, x, 5.05, cw, "2–5%", "of transfers ever go back the other way", vsize=40, lsize=12.5)
-    footnote(c, "2025/26 · random = Erdős–Rényi network, same clubs and transfers · triangles per 100 possible · "
-                "groups: modularity, 0 to 1")
+    headline(c, "Using PageRank: the market runs one way, up")
+    cw = (W - 2 * MX - 0.8) / 2
+    xs = [MX, MX + cw + 0.8]
+    c.click()
+    text(c, xs[0], 1.95, cw, 0.5, "One way: up", size=28, font=HEAD, italic=True, color=OLIVE)
+    text(c, xs[0], 2.55, cw, 0.6, "Players move to a club with more prestige, and almost never come back.",
+         size=14, color=STONE, line=1.1)
+    big_stat(c, xs[0], 3.45, cw, "55%", "of transfers go up to a club with higher PageRank, carrying 63% of the money",
+             vsize=54, lsize=14)
+    big_stat(c, xs[0], 5.1, cw, "2–5%", "of transfers ever go back the other way", vsize=54, lsize=14)
+    c.click()
+    text(c, xs[1], 1.95, cw, 0.5, "One market", size=28, font=HEAD, italic=True, color=OLIVE)
+    text(c, xs[1], 2.55, cw, 0.6, "How many transfers apart are two clubs, on average? Compared with a random network.",
+         size=14, color=STONE, line=1.1)
+    pair_bars(c, xs[1], 3.55, 2.7, 4.34, 4.46, lambda v: f"{v:.1f} steps", h=1.9,
+              rnd_label="random network")
+    text(c, xs[1] + 2.95, 3.5, cw - 2.95, 2.4,
+         [[("The random network (Erdős–Rényi): ", {"color": IVORY}),
+           ("the same 661 clubs and 1,497 links, but every link drawn by chance. It is the yardstick: what the real "
+            "market shares with it is nothing special.", {})]], size=12.5, color=STONE, line=1.1)
+    c.click()
+    text(c, xs[1], 6.25, cw, 0.6, "As close as chance: one connected market, not separate regional ones.",
+         size=17, font=HEAD, italic=True, color=OLIVE, line=1.05)
+    footnote(c, "2025/26 · average shortest path between clubs, real network vs Erdős–Rényi network of the same size")
     notes(c, """
-[0:00 – 0:00]
-Is the ladder picture right? I compare with a random network of the same size.
-[click] It is close: about four steps between any two clubs, a small world.
-[click] Triangles are more common than random, but rare,
-[click] because it is one-way: 55 percent of transfers go up to a club with higher PageRank. Only two to five percent ever go back.
-[click] And Louvain's groups are barely more closed than random: one connected ladder.
+Is it really a ladder? I used PageRank again.
+[click] Fifty-five percent of transfers go up to a club with higher PageRank, and almost none come back.
+[click] Is it one ladder or several separate markets? I compared it with a random network, called Erdős–Rényi: the same number of clubs and links, but every link drawn by chance. Any two real clubs are 4.3 transfers apart; in the random network, 4.5.
+[click] So the real market is as connected as pure chance: one ladder, not separate regional markets.
 """)
 
 
 def s08_who_profits(c):
-    kicker(c, "RQ1 · Who profits?")
-    headline(c, "The money lands on the middle rungs")
-    ladder(c)
+    kicker(c, "RQ1 · Who sits where?")
+    headline(c, "Now the names, and the money on each rung")
+    ladder(c, labels=False)
     text(c, VAL_X, 1.6, 3.0, 0.3, "MONEY IN − OUT, 2022–26", size=10, color=STONE_DIM, spacing=1.5)
-    c.click()
-    rung_value(c, 0, "−€5.0bn", "pays the most, by far", earn=False)
-    c.click()
-    rung_value(c, 1, "+€1.4bn", "earns a little")
-    c.click()
-    rung_value(c, 2, "+€3.3bn", "earns the most", big=True)
-    c.click()
-    rung_value(c, 3, "+€1.0bn", "earns")
+    for i, (v, lab, earn, big) in enumerate([("−€5.0bn", "pays the most, by far", False, False),
+                                             ("+€1.4bn", "earns a little", True, False),
+                                             ("+€3.3bn", "earns the most", True, True),
+                                             ("+€1.0bn", "earns", True, False)]):
+        c.click()
+        rung_label(c, i)
+        rung_value(c, i, v, lab, earn=earn, big=big)
     c.click()
     saudi_branch(c)
     text(c, MX, SAUDI_Y + 0.75, 1.9, 0.5, "−€1.8bn", size=24, font=HEAD, italic=True, color=STONE)
     notes(c, """
-[0:00 – 0:00]
-So, who profits? For each country: money received minus money spent, over the last four seasons.
-[click] England pays five billion more than it earns.
-[click] The rest of the big five earns 1.4 billion.
-[click] The middle rungs earn the most: 3.3 billion.
-[click] South America earns about one billion.
-[click] And Saudi Arabia, a new side branch, paid 1.8 billion.
+Who sits where? I added up the weights on each club's arrows: money in minus money out, for the last four seasons.
+[click] At the top, England: minus five billion.
+[click] Germany, France, Spain and Italy earn a little.
+[click] The stepping stones, Portugal, the Netherlands, Belgium, earn the most: 3.3 billion.
+[click] South America, one billion.
+[click] And on the side, Saudi Arabia: a big new buyer since 2023, but a dead end. Players go in and don't come out.
 """)
 
 
-def s08b_countries(c):
-    kicker(c, "RQ1 · Who profits?")
-    headline(c, "Country by country")
-    rows = [("Portugal", 0.96, 0.66), ("Netherlands", 0.82, 0.31), ("Belgium", 0.81, 0.16), ("France", 0.67, 0.34),
-            ("Germany", 0.57, -0.08), ("Brazil", 0.55, 0.55), ("Argentina", 0.42, 0.30), ("Spain", 0.39, -0.15),
-            ("Austria", 0.35, 0.15), ("Denmark", 0.35, 0.11), ("Italy", -0.19, -0.38), ("Türkiye", -0.36, 0.04),
-            ("Saudi Arabia", -1.83, -0.05), ("England", -5.03, -2.96)]
-    k, zx, y0, rh, bh = 1.05, MX + 2.2 + 5.1 * 1.05, 1.95, 0.33, 0.24
-    text(c, MX, 1.6, 6, 0.3, "MONEY IN − MONEY OUT, €BN", size=10, color=STONE_DIM, spacing=1.5)
-    line(c, zx, y0 - 0.1, zx, y0 + len(rows) * rh, color=STONE_DIM, width=1)
-    for i, (name, _, _) in enumerate(rows):
-        text(c, MX, y0 + i * rh, 2.0, bh, name, size=12.5, color=IVORY, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
-    for sign in (1, -1):
-        c.click()
-        for i, (name, v, _) in enumerate(rows):
-            if (v > 0) != (sign > 0):
-                continue
-            y = y0 + i * rh
-            w = abs(v) * k
-            rect(c, zx if v > 0 else zx - w, y, w, bh, fill=OLIVE if v > 0 else STONE)
-            text(c, zx + w + 0.1 if v > 0 else zx + 0.1, y - 0.03, 1.0, bh + 0.06, f"{v:+.2f}".replace("-", "−"),
-                 size=12, font=HEAD, italic=True, color=IVORY, anchor=MSO_ANCHOR.MIDDLE)
+def s09b_england(c):
+    kicker(c, "RQ1 · Why can England pay?")
+    headline(c, "England invests in talent from everywhere")
     c.click()
-    for i, (name, _, pre) in enumerate(rows):
-        x = zx + pre * k
-        line(c, x, y0 + i * rh - 0.04, x, y0 + i * rh + bh + 0.04, color=IVORY, width=2.5)
-    text(c, 10.45, 1.95, 2.4, 0.6, [[("│ ", {"color": IVORY, "bold": True}), ("= the same country before COVID, 2015–19", {})]],
-         size=12, color=STONE, line=1.05)
+    big_stat(c, MX, 2.0, 3.6, "€13.4bn", "spent by English clubs on 694 players in 2022–26", vsize=48)
     c.click()
-    big_stat(c, 10.45, 2.9, 2.4, "Every period", "Portugal, the Netherlands, Belgium, France and Brazil earn in all three periods.",
-             vsize=24, lsize=12.5, gap=0.5)
-    big_stat(c, 10.45, 4.5, 2.4, "−3.0 → −5.0", "England pays more and more: €bn, before COVID → today.", vsize=24,
-             lsize=12.5, gap=0.5, vcolor=STONE)
-    footnote(c, "Bars: 2022/23 – 2025/26 · countries with at least €0.3bn net in one of the three periods")
+    big_stat(c, MX + 4.0, 2.0, 3.6, "27", "countries English clubs bought from: 464 players from abroad", vsize=48)
+    c.click()
+    big_stat(c, MX + 8.0, 2.0, 3.6, "20 of 20", "Premier League clubs spent over €50m in 2025/26 (7 in 2015/16)", vsize=48)
+    c.click()
+    line(c, MX, 4.45, W - MX, 4.45, color=STONE_DIM, width=1)
+    text(c, MX, 4.6, 6, 0.3, "OUTSIDE MY DATA", size=10.5, color=OLIVE, spacing=2.5)
+    text(c, MX, 5.0, W - 2 * MX, 1.5, "The bill is paid by money this network cannot see: TV rights, sponsors, prize money. "
+         "The spending brings in talent from everywhere, and that talent is what makes it the league the world watches.",
+         size=21, font=HEAD, italic=True, line=1.12)
     notes(c, """
-[0:00 – 0:00]
-Here are the countries behind those rungs.
-[click] The earners: Portugal, the Netherlands, Belgium, France, Germany, Brazil.
-[click] The payers: England by far, then the new Saudi money, Türkiye and Italy.
-[click] The white ticks are the same countries before COVID.
-[click] Portugal, the Netherlands, Belgium, France and Brazil earn in every period, and England pays more and more: from three to five billion.
-""")
-
-
-def s09_clubs(c):
-    kicker(c, "RQ1 · Who profits?")
-    headline(c, "The clubs that catch it, and the clubs that pay")
-    text(c, MX, 1.6, 11.5, 0.4, "Earners develop players and sell them up the ladder. Payers sit at the top.",
-         size=15, font=HEAD, italic=True, color=STONE)
-    earners = [("Benfica", 629), ("Ajax", 523), ("Salzburg", 475), ("Lille", 388), ("Monaco", 388), ("Sporting", 349),
-               ("Porto", 331), ("Lyon", 325), ("PSV", 266), ("Dinamo Zagreb", 262)]
-    payers = [("Man United", 1448), ("Chelsea", 1396), ("PSG", 1150), ("Man City", 1135), ("Arsenal", 1100),
-              ("Tottenham", 874), ("Liverpool", 675), ("Newcastle", 649), ("AC Milan", 609), ("Al-Hilal", 605)]
-    c.click()
-    text(c, MX, 2.15, 5.5, 0.4, "EARN THE MOST", size=11, color=OLIVE, spacing=2.5)
-    hbars(c, MX, 2.55, 1.9, 2.9, earners, 1448, bar_h=0.3, gap=0.12, fmt=lambda v: f"+€{v:,}m", colors=[OLIVE] * 10,
-          label_size=13, value_size=13)
-    c.click()
-    text(c, 7.0, 2.15, 5.5, 0.4, "PAY THE MOST", size=11, color=STONE, spacing=2.5)
-    hbars(c, 7.0, 2.55, 1.7, 3.1, payers, 1448, bar_h=0.3, gap=0.12, fmt=lambda v: f"−€{v:,}m", colors=[STONE] * 10,
-          label_size=13, value_size=13)
-    footnote(c, "Money received minus money spent, all 11 seasons, € millions")
-    notes(c, """
-[0:00 – 0:00]
-Now clubs, over all eleven seasons.
-[click] The earners are Benfica, Ajax, Salzburg, Lille, Monaco, Sporting, Porto: clubs that develop players and sell them up the ladder.
-[click] The payers are Manchester United, Chelsea, PSG, Manchester City, Arsenal: the top. And already Al-Hilal, at number ten.
+So why can England keep paying?
+[click] 13.4 billion in four seasons,
+[click] on players from 27 countries.
+[click] Every Premier League club now spends over fifty million.
+[click] They lose on transfers but earn it back from money my network cannot see: TV rights, sponsors, prizes. That talent is why it is the league everyone watches.
 """)
 
 
@@ -677,10 +646,10 @@ def _season_axis(c, x0, x1, y1):
 
 def s10_inequality(c):
     kicker(c, "RQ1 · More unequal?")
-    headline(c, "Among clubs: the money spreads out")
+    headline(c, "No: the money spreads out")
     spend = [0.398, 0.337, 0.404, 0.331, 0.311, 0.308, 0.274, 0.314, 0.301, 0.245, 0.265]
     recv = [0.296, 0.238, 0.310, 0.233, 0.251, 0.239, 0.252, 0.222, 0.201, 0.194, 0.198]
-    x0, x1, y0, y1, vmin, vmax = MX + 0.9, 7.5, 2.2, 6.0, 0.15, 0.45
+    x0, x1, y0, y1, vmin, vmax = MX + 0.9, 7.5, 2.0, 5.45, 0.15, 0.45
     px = _season_axis(c, x0, x1, y1)
     py = lambda v: y1 - (y1 - y0) * (v - vmin) / (vmax - vmin)
     c.click()
@@ -688,209 +657,95 @@ def s10_inequality(c):
     text(c, px(0) - 0.85, py(spend[0]) - 0.22, 0.75, 0.4, "40%", size=20, font=HEAD, italic=True, color=OLIVE)
     text(c, px(10) + 0.12, py(spend[10]) - 0.2, 1.0, 0.4, "27%", size=20, font=HEAD, italic=True, color=OLIVE)
     text(c, px(2) + 0.1, py(0.43) - 0.1, 3.5, 0.3, "spent by the 10 biggest buyers", size=12.5, color=OLIVE)
-    big_stat(c, 8.95, 2.1, 3.8, "40% → 27%", "of all spending came from the 10 biggest buyers", vsize=40)
+    big_stat(c, 8.95, 1.85, 3.8, "40% → 27%", "of all spending came from the 10 biggest buyers", vsize=30, gap=0.6)
     c.click()
     polyline(c, [(px(i), py(v)) for i, v in enumerate(recv)], color=STONE, width=3.5)
     text(c, px(0) - 0.85, py(recv[0]) - 0.22, 0.75, 0.4, "30%", size=20, font=HEAD, italic=True, color=STONE)
     text(c, px(10) + 0.12, py(recv[10]) - 0.2, 1.0, 0.4, "20%", size=20, font=HEAD, italic=True, color=STONE)
     text(c, px(4) - 0.3, py(0.16) - 0.1, 3.5, 0.3, "earned by the 10 biggest sellers", size=12.5, color=STONE)
-    big_stat(c, 8.95, 4.1, 3.8, "30% → 20%", "of all sales income went to the 10 biggest sellers", vsize=40, vcolor=STONE)
-    footnote(c, "Share of each season's total transfer spending or income")
+    big_stat(c, 8.95, 3.1, 3.8, "30% → 20%", "of all sales income went to the 10 biggest sellers", vsize=30, vcolor=STONE, gap=0.6)
+    c.click()
+    big_stat(c, 8.95, 4.35, 3.8, "1 in 3", "euros is spent by the Premier League, every season: stable, not growing",
+             vsize=30, vcolor=IVORY, gap=0.6)
+    c.click()
+    line(c, MX, 6.05, W - MX, 6.05, color=STONE_DIM, width=1)
+    text(c, MX, 6.15, W - 2 * MX, 0.8, "Big money did not make the market more unequal. Saudi Arabia spent €1.9bn, but nothing "
+         "flows back out, so the network barely changed. The money spread out instead of piling up in a few clubs.",
+         size=16, font=HEAD, italic=True, color=OLIVE, line=1.05)
+    footnote(c, "Share of each season's total transfer spending or income (weighted out- and in-degree) · "
+                "Saudi clubs 2023–26: €1.9bn in, €0.08bn out", y=7.0)
     notes(c, """
-[0:00 – 0:00]
-Is it getting more unequal? Among clubs, no.
-[click] In 2015 the ten biggest buyers paid forty percent of all fees. Now twenty-seven.
-[click] And the ten biggest sellers' share fell from thirty to twenty percent. The money spreads over more clubs.
-""")
-
-
-def s10b_leagues(c):
-    kicker(c, "RQ1 · More unequal?")
-    headline(c, "Between leagues: England's share is stable")
-    pl = [0.395, 0.364, 0.369, 0.281, 0.243, 0.339, 0.342, 0.440, 0.325, 0.326, 0.376]
-    ksa = [0.001, 0.0, 0.0, 0.010, 0.003, 0.002, 0.006, 0.001, 0.097, 0.052, 0.051]
-    x0, x1, y0, y1, vmin, vmax = MX + 0.9, 7.5, 2.2, 6.0, 0.0, 0.5
-    px = _season_axis(c, x0, x1, y1)
-    py = lambda v: y1 - (y1 - y0) * (v - vmin) / (vmax - vmin)
-    c.click()
-    polyline(c, [(px(i), py(v)) for i, v in enumerate(pl)], color=IVORY, width=3.5)
-    text(c, px(0) - 0.85, py(pl[0]) - 0.22, 0.75, 0.4, "40%", size=20, font=HEAD, italic=True, color=IVORY)
-    text(c, px(10) + 0.12, py(pl[10]) - 0.2, 1.0, 0.4, "38%", size=20, font=HEAD, italic=True, color=IVORY)
-    text(c, px(3) + 0.1, py(0.47) - 0.1, 3.5, 0.3, "spent by the Premier League", size=12.5, color=IVORY)
-    big_stat(c, 8.95, 2.1, 3.8, "1 in 3", "euros is spent by the Premier League, every season. Stable, not growing.",
-             vsize=44, vcolor=IVORY)
-    c.click()
-    polyline(c, [(px(i), py(v)) for i, v in enumerate(ksa)], color=OLIVE, width=3.5)
-    text(c, px(8) - 1.3, py(ksa[8]) - 0.35, 1.3, 0.4, "10%", size=20, font=HEAD, italic=True, color=OLIVE,
-         align=PP_ALIGN.RIGHT)
-    text(c, px(4) - 0.6, py(0.04) - 0.05, 3.0, 0.3, "spent by Saudi clubs", size=12.5, color=OLIVE)
-    c.click()
-    big_stat(c, 8.95, 4.1, 3.8, "7 → 20", "Premier League clubs spending over €50m a season: now every single one",
-             vsize=44)
-    footnote(c, "Share of each season's total transfer spending")
-    notes(c, """
-[0:00 – 0:00]
-Between leagues?
-[click] The Premier League pays about one euro in three, every season. Stable, not growing.
-[click] The new line at the bottom is Saudi Arabia.
-[click] What changed is inside England: seven Premier League clubs spent over fifty million in 2015, now all twenty do. The ladder gets wider at the top, not steeper.
-""")
-
-
-def s11_saudi(c):
-    kicker(c, "RQ1 · Saudi Arabia")
-    headline(c, "Saudi money: a new branch, but a dead end")
-    spent = [3.5, 0, 0, 51, 20.65, 8.45, 29.5, 7.89, 895.55, 456.39, 551.32]
-    x0, y_base, h, bw, gap = MX + 0.1, 5.9, 3.3, 0.42, 0.18
-    line(c, x0 - 0.1, y_base, x0 + 11 * (bw + gap), y_base, color=STONE_DIM, width=1)
-    for i, yr in [(0, "2015"), (4, "2019"), (8, "2023"), (10, "2025")]:
-        text(c, x0 + i * (bw + gap) - 0.3, y_base + 0.1, bw + 0.6, 0.3, yr, size=11, color=STONE, align=PP_ALIGN.CENTER)
-    text(c, MX, 2.0, 6, 0.3, "SAUDI CLUBS' SPENDING PER SEASON", size=10, color=STONE_DIM, spacing=1.5)
-    c.click()
-    for i, v in enumerate(spent):
-        bh = max(h * v / 900, 0.03)
-        rect(c, x0 + i * (bw + gap), y_base - bh, bw, bh, fill=OLIVE if i >= 8 else STONE_DIM)
-    text(c, x0 + 8 * (bw + gap) - 1.6, y_base - h - 0.1, 1.55, 0.6, ["€896m", "in one season"], size=13,
-         color=IVORY, align=PP_ALIGN.RIGHT)
-    for i, v in [(9, 456), (10, 551)]:
-        text(c, x0 + i * (bw + gap) - 0.35, y_base - h * v / 900 - 0.32, bw + 0.7, 0.3, f"€{v}m", size=12,
-             color=STONE, align=PP_ALIGN.CENTER)
-    sx = 7.9
-    for i, (v, l, col) in enumerate([
-            ("1 in 10", "euros of the whole 2023/24 market (9.6%). Al-Hilal was the world's 3rd-biggest spender.", OLIVE),
-            ("77%", "of it went to Big-5 clubs, €633m to the Premier League: money flowing into the top for once", OLIVE),
-            ("€1.9bn in, €0.08bn out", "2023–26: players go in but do not come out.", IVORY)]):
-        c.click()
-        big_stat(c, sx, 1.95 + i * 1.55, 4.8, v, l, vsize=30 if i == 2 else 36, lsize=13.5, vcolor=col,
-                 gap=0.55 if i == 2 else None)
-    notes(c, """
-[0:00 – 0:00]
-Did the Saudi money change the ladder?
-[click] Almost nothing until 2023, then nine hundred million in one season.
-[click] One euro in ten of the whole market. Al-Hilal was the third-biggest spender in the world.
-[click] Seventy-seven percent went to Big-5 clubs, mostly English.
-[click] But 1.9 billion in, less than 0.1 out: players go in and do not come out.
-""")
-
-
-def s11b_saudi_dead_end(c):
-    kicker(c, "RQ1 · Saudi Arabia")
-    headline(c, "Where the money went, and why nothing changed")
-    rows = [("Premier League", 633), ("Ligue 1", 344), ("Serie A", 226), ("Liga Portugal", 200), ("LaLiga", 132),
-            ("Bundesliga", 130), ("Russian PL", 68), ("Belgian Pro League", 56)]
-    text(c, MX, 1.75, 6, 0.3, "SAUDI MONEY BY SELLING LEAGUE, 2023–26", size=10, color=STONE_DIM, spacing=1.5)
-    c.click()
-    hbars(c, MX, 2.2, 2.2, 3.2, rows, 633, bar_h=0.34, gap=0.16, fmt=lambda v: f"€{v}m",
-          colors=[OLIVE] * 6 + [STONE_DIM] * 2, label_size=13, value_size=13)
-    c.click()
-    text(c, 7.9, 1.75, 4.8, 0.3, "THE BIGGEST SAUDI BUYERS, 2023–26", size=10, color=STONE_DIM, spacing=1.5)
-    for j, (cl, v) in enumerate([("Al-Hilal", 571), ("Al-Nassr", 358), ("Al-Ahli", 325), ("Al-Ittihad", 307)]):
-        text(c, 7.9, 2.15 + j * 0.42, 2.6, 0.4, cl, size=18, font=HEAD, italic=True)
-        text(c, 10.6, 2.15 + j * 0.42, 1.6, 0.4, f"€{v}m", size=18, font=HEAD, italic=True, color=OLIVE)
-    c.click()
-    big_stat(c, 7.9, 4.05, 4.8, "30.1% → 30.9%", "top-10 clubs' share of 2023/24 spending, with and without the Saudi "
-             "clubs: the rest of the network barely changes", vsize=30, lsize=13, gap=0.55, vcolor=IVORY)
-    big_stat(c, 7.9, 5.45, 4.8, "15%", "of England's 2023/24 sales income was paid by Saudi clubs (3% in 2025/26)",
-             vsize=30, lsize=13, gap=0.55)
-    notes(c, """
-[0:00 – 0:00]
-[click] Most of it went to the Premier League, then France and Italy.
-[click] Four clubs spent most of it.
-[click] And when I remove the Saudi clubs and recompute, the network barely changes. A big new buyer, but not a new structure.
-""")
-
-
-def s12_roles(c):
-    kicker(c, "RQ2 · Club roles")
-    headline(c, "Four roles: the algorithm found the ladder by itself")
-    ladder(c, dim_labels=True, arrows=False)
-    footnote(c, "k-means on four network numbers per club and period (money, buy/sell balance, PageRank, betweenness); "
-                "858 club-periods · no league information was used")
-    roles = [(0.5, "Core hubs", "289 · buy and sell big · 73% Big-5 · Chelsea, Benfica, Dortmund"),
-             (2, "Mid-market traders", "323 · sell a bit more than they buy · 44% mid-size leagues · Basel, Watford"),
-             (3, "Talent exporters", "159 · almost only sell · 58% outside the main leagues · Fluminense, Vélez")]
-    for pos, name, body in roles:
-        c.click()
-        y = RUNG_Y[0] + (RUNG_Y[1] - RUNG_Y[0]) * pos if pos < 1 else RUNG_Y[int(pos)]
-        text(c, VAL_X + 0.35, y - 0.38, 2.9, 0.4, name, size=19, font=HEAD, italic=True, color=OLIVE)
-        text(c, VAL_X + 0.35, y + 0.04, 2.6, 0.7, body, size=11, color=STONE, line=1.05)
-    c.click()
-    line(c, L_X1 - 0.1, SAUDI_Y, 2.75, SAUDI_Y, color=STONE, width=2.5, arrow=True)
-    line(c, 2.6, SAUDI_Y - 0.32, 2.6, SAUDI_Y + 0.32, color=STONE, width=4)
-    text(c, MX, SAUDI_Y - 0.5, 1.8, 0.4, "Pure buyers", size=21, font=HEAD, italic=True, color=OLIVE)
-    text(c, MX, SAUDI_Y - 0.05, 1.8, 1.5, ["87 · only buy:", "Al-Ittihad, Paris FC.", "32 of 43 start", "selling in the next", "period."],
-         size=11, color=STONE, line=1.05)
-    notes(c, """
-[0:00 – 0:00]
-RQ2: which roles do clubs play? k-means groups clubs by four network numbers: money, buy-or-sell balance, PageRank and betweenness. It never sees the league.
-[click] Core hubs buy and sell big, mostly in the big five: the top.
-[click] Mid-market traders, mostly in mid-size leagues: the middle.
-[click] Talent exporters almost only sell: the bottom.
-[click] And pure buyers, like the Saudi clubs. Most of them start selling in the next period.
+Is it getting more unequal? I measured how much of the money sits on the arrows of the biggest clubs.
+[click] The ten biggest buyers paid forty percent of all fees in 2015. Now twenty-seven.
+[click] The ten biggest sellers went from thirty to twenty percent.
+[click] And the Premier League pays one euro in three, every season, not more.
+[click] So big money did not make the market more unequal. Saudi Arabia spent 1.9 billion, but nothing flows back out, so the network barely changed. The money spread out instead of piling up in a few clubs.
 """)
 
 
 def s13_middlemen(c):
-    kicker(c, "RQ2 · Middlemen")
-    headline(c, "The middlemen moved down the ladder")
-    text(c, MX, 1.6, 11.8, 0.4, "Middleman = high betweenness: the club sits on many paths, buying from one club and "
-         "selling to another. Number = money in − money out (€m).", size=13, color=STONE)
-    cols = [("Before COVID · 2015–19", [("Juventus", -147), ("Man City", -565), ("Lyon", 120), ("Benfica", 224),
-                                        ("Valencia", -48), ("Inter", -199), ("Barcelona", -197), ("Sporting", 128),
-                                        ("Monaco", 349), ("Roma", 84)], "typical: +€5m · 54% earn · 62% Big-5"),
-            ("COVID · 2019–22", [("Juventus", -188), ("Club Brugge", -1), ("Ajax", 239), ("Inter", -14),
-                                 ("Barcelona", -119), ("Monaco", -139), ("Benfica", 144), ("Lille", 193),
-                                 ("Rennes", -47), ("Anderlecht", 53)], "typical: −€8m · 40% earn · 60% Big-5"),
-            ("Today · 2022–26", [("Benfica", 261), ("Feyenoord", 150), ("Shakhtar", 60), ("Krasnodar", 9),
-                                 ("Vit. Guimarães", 64), ("Midtjylland", 38), ("Copenhagen", 55), ("Gent", 63),
-                                 ("Hellas Verona", 107), ("Ajax", 253)], "typical: +€54m · 74% earn · 29% Big-5")]
-    cw = 3.65
-    for k, (head, clubs, foot) in enumerate(cols):
-        c.click()
-        x = MX + k * (cw + 0.45)
-        today = k == 2
-        text(c, x, 2.2, cw, 0.3, head.upper(), size=10.5, color=OLIVE if today else STONE, spacing=2)
-        for j, (cl, v) in enumerate(clubs):
-            y = 2.6 + j * 0.34
-            text(c, x, y, 0.35, 0.32, f"{j + 1}", size=12, color=STONE_DIM)
-            text(c, x + 0.35, y - 0.03, 2.3, 0.34, cl, size=15, font=HEAD, italic=True, color=IVORY if today else STONE)
-            text(c, x + 2.45, y - 0.02, 1.1, 0.34, f"{v:+,}".replace("-", "−"), size=14, font=HEAD, italic=True,
-                 color=OLIVE if v > 0 else STONE, align=PP_ALIGN.RIGHT)
-        line(c, x, 6.05, x + cw - 0.1, 6.05, color=STONE_DIM, width=1)
-        text(c, x, 6.15, cw, 0.3, foot, size=12, color=OLIVE if today else STONE)
-    footnote(c, "Top 10 clubs by betweenness in each period · typical = median of the top 10% middlemen")
+    kicker(c, "RQ2 · Using betweenness")
+    headline(c, "The middlemen: buy from one club, sell to the next")
+    text(c, MX, 1.6, 11.8, 0.4, "Betweenness = how often a club sits on the paths between other clubs.", size=14, color=STONE)
+    clubs = [("Benfica", 261), ("Feyenoord", 150), ("Shakhtar", 60), ("Krasnodar", 9), ("Vit. Guimarães", 64),
+             ("Midtjylland", 38), ("Copenhagen", 55), ("Gent", 63), ("Hellas Verona", 107), ("Ajax", 253)]
+    c.click()
+    text(c, MX, 2.2, 4.2, 0.3, "TODAY'S TOP 10 · MONEY IN − OUT (€M)", size=10.5, color=OLIVE, spacing=2)
+    for j, (cl, v) in enumerate(clubs):
+        y = 2.6 + j * 0.36
+        text(c, MX, y, 0.35, 0.32, f"{j + 1}", size=12, color=STONE_DIM)
+        text(c, MX + 0.35, y - 0.03, 2.3, 0.34, cl, size=16, font=HEAD, italic=True)
+        text(c, MX + 2.45, y - 0.02, 1.1, 0.34, f"+{v}", size=15, font=HEAD, italic=True, color=OLIVE, align=PP_ALIGN.RIGHT)
+    c.click()
+    big_stat(c, 5.3, 2.2, 3.4, "+€54m", "typical earnings of a middleman today…", vsize=54, gap=0.95)
+    big_stat(c, 5.3, 4.1, 3.4, "+€11m", "…and of all other clubs", vsize=54, vcolor=STONE, gap=0.95)
+    c.click()
+    big_stat(c, 9.3, 2.2, 3.4, "74%", "of the middlemen earn more than they spend", vsize=44)
+    big_stat(c, 9.3, 4.1, 3.4, "29%", "play in the Big-5 leagues: most are stepping stones, like Benfica, Feyenoord and Ajax",
+             vsize=44, vcolor=IVORY)
+    footnote(c, "2022–26 · middlemen = the 10% of clubs with the highest betweenness · typical = median")
     notes(c, """
-[0:00 – 0:00]
-Now the middlemen. Betweenness measures how often a club sits in between: it buys from one club and sells to another. That is Granovetter's idea of a bridge.
-[click] Before COVID, the biggest middlemen were rich clubs at the top: Juventus, Manchester City. Many of them paid.
-[click] During COVID, a mix.
-[click] Today they are selling clubs on the middle rungs: Benfica, Feyenoord, Shakhtar, Ajax. Every one of the top ten earns money.
+Is there a business behind the passion? I used betweenness: it finds the clubs that sit in between, buying from one club and selling to the next.
+[click] Today's top middlemen: Benfica, Feyenoord, Ajax. All ten earn money.
+[click] A typical middleman earns fifty-four million, against eleven for everyone else.
+[click] Three in four earn, and most are not in the big five: they are the stepping stones.
 """)
 
 
-def s13b_middlemen_pay(c):
-    kicker(c, "RQ2 · Does it pay?")
-    headline(c, "Being a middleman pays")
+def s12b_business(c):
+    kicker(c, "RQ2 · Following the money")
+    headline(c, "Behind the passion: a resale business")
     c.click()
-    big_stat(c, MX, 2.0, 4.2, "+€54m", "typical earnings of today's middlemen…", vsize=60, gap=1.05)
-    big_stat(c, MX, 3.9, 4.2, "+€11m", "…and of all other clubs", vsize=60, vcolor=STONE, gap=1.05)
+    big_stat(c, MX, 1.95, 5.2, "+€9.5bn", "3,698 players were bought and later sold on by the same club: €25.7bn paid, "
+             "€35.3bn received. Typically kept 2 years and sold for a third more.", vsize=60, gap=1.05, lsize=14)
+    rows = [("Stepping stones", 2.16, "65%"), ("Elsewhere", 1.51, "64%"),
+            ("Rest of the Big-5", 1.36, "56%"), ("England", 1.10, "50%")]
+    text(c, 6.9, 1.95, 5.8, 0.6, ["MONEY BACK FOR EVERY €1 PAID"], size=10, color=STONE_DIM, spacing=1.5)
+    for k, (lab, v, more) in enumerate(rows):
+        c.click()
+        y = 2.45 + k * 0.72
+        text(c, 6.9, y, 2.0, 0.45, lab, size=14, color=IVORY, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
+        rect(c, 9.05, y + 0.05, 1.2 * v, 0.36, fill=OLIVE if k == 0 else (STONE if k == 3 else STONE_DIM))
+        text(c, 9.05 + 1.2 * v + 0.1, y - 0.05, 1.0, 0.55, f"€{v:.2f}", size=18, font=HEAD, italic=True,
+             anchor=MSO_ANCHOR.MIDDLE)
     c.click()
-    big_stat(c, 5.6, 2.0, 3.3, "74%", "of today's middlemen earn more than they spend (54% before COVID)", vsize=44)
-    big_stat(c, 5.6, 3.9, 3.3, "29%", "of them play in the Big-5 leagues (62% before COVID)", vsize=44, vcolor=IVORY)
-    c.click()
-    big_stat(c, 9.4, 2.0, 3.3, "Benfica", "No. 1 middleman today: buys in South America, sells to England. "
-             "2022–26: bought for €408m, sold for €669m.", vsize=36, gap=0.65)
-    footnote(c, "Middlemen = the 10% of clubs with the highest betweenness in each period · earnings = money in − money out")
+    text(c, MX, 5.6, W - 2 * MX, 0.9, "Find talent, buy cheap, develop, sell up the ladder: the stepping stones double "
+         "their money. The top barely makes any.", size=21, font=HEAD, italic=True, color=OLIVE, line=1.1)
+    footnote(c, "Fees only: wages, training and agent costs are not in the data, so this is not profit · "
+                "academy players not counted")
     notes(c, """
-[0:00 – 0:00]
-[click] And it pays: today's typical middleman earns fifty-four million euros, against eleven for other clubs.
-[click] Three in four earn money, up from about half before COVID. And only 29 percent are Big-5 clubs.
-[click] Number one is Benfica: it buys in South America and sells to England.
+So I followed the players through those clubs.
+[click] 3,698 players were bought and later sold on by the same club, for nine and a half billion more than they cost.
+[click] The stepping stones get 2.16 euros back for every euro.
+[click] Elsewhere, 1.51.
+[click] Germany, France, Spain and Italy, 1.36.
+[click] England, 1.10.
+[click] Find talent, buy cheap, develop, sell up: the stepping stones double their money.
 """)
 
 
 def s14_dortmund(c):
-    kicker(c, "RQ2 · Case study")
+    kicker(c, "RQ2 · An example")
     headline(c, "Dortmund: buy young, sell high")
     rows = [("Dembélé", 35, 148), ("Bellingham", 30.2, 127), ("Sancho", 20.6, 85), ("Pulisic", 0, 64),
             ("Aubameyang", 13, 63.8), ("Haaland", 20, 60), ("Gittens", 0, 56), ("Mkhitaryan", 27.5, 42),
@@ -901,7 +756,7 @@ def s14_dortmund(c):
     text(c, x0 - 0.1, 1.75, 2.5, 0.3, "● paid", size=12, color=STONE)
     text(c, x0 + 1.1, 1.75, 2.5, 0.3, "● sold for (€m)", size=12, color=OLIVE)
     for i, (name, paid, sold) in enumerate(rows):
-        if i in (0, 3, 7):
+        if i in (0, 6):
             c.click()
         y = y0 + i * rh
         text(c, MX, y - 0.16, 1.55, 0.32, name, size=14, font=HEAD, italic=True, align=PP_ALIGN.RIGHT,
@@ -915,66 +770,152 @@ def s14_dortmund(c):
         if paid == 0:
             text(c, px(paid) + 0.18, y - 0.16, 1.3, 0.32, "academy", size=10, color=STONE, anchor=MSO_ANCHOR.MIDDLE)
     c.click()
-    big_stat(c, 8.9, 2.0, 3.9, "+€587m", "61 players sold for €1,059m. Dortmund had paid €472m for them.", vsize=46)
+    big_stat(c, 8.9, 2.0, 3.9, "+€587m", "61 players sold for €1.06bn. Dortmund had paid €0.47bn for them.", vsize=46)
     c.click()
     big_stat(c, 8.9, 4.05, 3.9, "€849m", "of its sales went to England (€515m) and Spain (€334m): up the ladder", vsize=40,
              vcolor=IVORY)
-    footnote(c, "Paid = Dortmund's last fee for the player before the sale · Lewandowski left free in 2014, before the data · "
-                "Adeyemi not sold yet")
+    footnote(c, "Paid = Dortmund's last fee for the player before the sale · 2015/16 – 2025/26")
     notes(c, """
-[0:00 – 0:00]
-Dortmund is famous for selling stars, and the data agrees.
-[click] Dembélé: thirty-five million in, a hundred and forty-eight out. Bellingham: thirty to a hundred and twenty-seven.
-[click] Pulisic and Gittens came from the academy.
-[click] Only Malen was sold at a loss.
-[click] In total: over a billion in sales, for players that cost 470 million.
-[click] Mostly paid by England and Spain.
+One club shows the business well: Dortmund.
+[click] Dembélé: 35 million in, 148 out. Bellingham: 30 in, 127 out.
+[click] Some came from the academy, and only Malen was sold at a loss.
+[click] In total: 1.06 billion in sales, for players that cost 0.47 billion.
+[click] And the buyers sit higher on the ladder: England and Spain.
 """)
 
 
-def s14b_dortmund_eras(c):
-    kicker(c, "RQ2 · Case study")
-    headline(c, "But Dortmund is no longer a middleman")
-    hdr = ["", "Role", "Spent", "Received", "Rank by money received", "Rank as middleman"]
-    rows = [("2015–19", "Core hub", "€299m", "€511m", "2nd of 238", "17th"),
-            ("2019–22", "Core hub", "€201m", "€185m", "16th of 249", "31st"),
-            ("2022–26", "Core hub", "€347m", "€363m", "24th of 371", "152nd")]
-    xs = [MX, 2.4, 4.4, 5.9, 7.6, 10.4]
-    ws = [1.6, 1.9, 1.4, 1.6, 2.7, 2.4]
-    for x, w, h_ in zip(xs, ws, hdr):
-        text(c, x, 2.0, w, 0.3, h_.upper(), size=10, color=STONE_DIM, spacing=1.5)
-    line(c, MX, 2.4, W - MX, 2.4, color=STONE_DIM, width=1)
-    for i, row in enumerate(rows):
-        c.click()
-        y = 2.6 + i * 0.75
-        for j, (x, w, v) in enumerate(zip(xs, ws, row)):
-            last = j == 5
-            text(c, x, y, w, 0.6, v, size=26 if last else 20, font=HEAD, italic=True,
-                 color=(OLIVE if last else IVORY) if i == 2 else STONE)
+def s14a_covid_dip(c):
+    kicker(c, "RQ2 · Something strange happened")
+    headline(c, "Then COVID hit, and clubs stopped spending")
+    # spending per season by buyer group, €bn (notebook 06)
+    eng = [1.07, 1.33, 1.97, 1.50, 1.76, 1.52, 1.66, 3.25, 3.07, 2.99, 4.12]
+    big = [1.24, 1.78, 2.60, 2.97, 4.33, 2.14, 2.21, 2.81, 3.70, 3.70, 3.79]
+    tot = [2.67, 3.55, 5.19, 5.21, 7.14, 4.41, 4.82, 7.33, 9.30, 8.93, 10.85]
+    x0, yb, bw, gap, k = MX + 0.2, 6.25, 0.5, 0.17, 0.36
+    bx = lambda i: x0 + i * (bw + gap)
+    text(c, MX, 1.6, 8, 0.3, [[("■ ", {"color": IVORY}), ("England    ", {}), ("■ ", {"color": STONE}),
+                              ("Germany · France · Spain · Italy    ", {}), ("■ ", {"color": STONE_DIM}), ("everyone else", {})]],
+         size=12, color=STONE)
+    text(c, MX, 1.95, 6, 0.3, "SPENDING PER SEASON, €BN", size=10, color=STONE_DIM, spacing=1.5)
+    line(c, x0 - 0.1, yb, bx(10) + bw + 0.1, yb, color=STONE_DIM, width=1)
+    for i in range(11):
+        text(c, bx(i) - 0.15, yb + 0.08, bw + 0.3, 0.3, f"{15 + i}/{16 + i}", size=10.5, color=STONE, align=PP_ALIGN.CENTER)
+
+    def bars(rng):
+        for i in rng:
+            y = yb
+            for v, col in [(eng[i], IVORY), (big[i], STONE), (tot[i] - eng[i] - big[i], STONE_DIM)]:
+                rect(c, bx(i), y - v * k, bw, v * k - 0.02, fill=col)
+                y -= v * k
+            if i in (4, 5, 10):
+                text(c, bx(i) - 0.3, y - 0.36, bw + 0.6, 0.3, {4: "€7.1bn", 5: "€4.4bn", 10: "€10.9bn"}[i], size=13, font=HEAD, italic=True,
+                     color=IVORY, align=PP_ALIGN.CENTER)
     c.click()
-    text(c, MX, 5.15, 11.8, 1.2, "It now buys mostly from other German clubs and sells to England: the last step before the top, "
-         "not a bridge between regions like Benfica.", size=20, font=HEAD, italic=True, color=IVORY, line=1.1)
-    footnote(c, "Rank among the active clubs of each period · middleman = betweenness")
+    bars(range(5))
+    big_stat(c, 9.0, 1.95, 3.8, "€2.7bn → €7.1bn", "the market grew every season until 2019/20", vsize=30, vcolor=IVORY, gap=0.6)
+    c.click()
+    rect(c, bx(5) - 0.08, 2.3, 2 * bw + gap + 0.16, yb - 2.3, fill=OLIVE, alpha=0.12)
+    text(c, bx(5) - 0.08, 2.3, 2 * bw + gap + 0.16, 0.3, "COVID", size=10, color=OLIVE, spacing=2, align=PP_ALIGN.CENTER)
+    bars(range(5, 7))
+    big_stat(c, 9.0, 3.3, 3.8, "Halved", "Germany, France, Spain and Italy: €4.3bn → €2.1bn in one season. "
+             "England: €1.8bn → €1.5bn.", vsize=30, gap=0.6)
+    c.click()
+    bars(range(7, 11))
+    big_stat(c, 9.0, 4.95, 3.8, "€10.9bn", "a record by 2025/26. England led the way back: 44% of all spending in 2022/23.",
+             vsize=30, vcolor=IVORY, gap=0.6)
+    footnote(c, "Paid transfer fees by the buying club's country, per season")
     notes(c, """
-[0:00 – 0:00]
-[click] Before COVID, Dortmund was the second-biggest seller of all, and the seventeenth-biggest middleman.
-[click] During COVID, thirty-first.
-[click] Today, 152nd.
-[click] It buys in Germany and sells to England: the last step before the top, not a bridge between regions like Benfica.
+Then something strange happened.
+[click] The market grew every single season, from 2.7 to 7.1 billion.
+[click] Then COVID hit, and clubs stopped spending. Germany, France, Spain and Italy halved their spending in one season. England barely slowed down.
+[click] When the money came back, it came back bigger than ever, and England led the way.
+""")
+
+
+def s14c_covid_what(c):
+    kicker(c, "RQ2 · What changed after COVID?")
+    headline(c, "After COVID, the ladder got a new shape")
+    eras = ["2015–19", "2019–22", "2022–26"]
+    cw, gapc = 3.6, 0.5
+    xs = [MX + j * (cw + gapc) for j in range(3)]
+    yb, hmax = 5.3, 2.3
+
+    def vbars(x, vals, vmax, fmt, cols):
+        bw = 0.75
+        for j, (v, col) in enumerate(zip(vals, cols)):
+            bxx = x + 0.2 + j * (bw + 0.35)
+            hh = hmax * v / vmax
+            rect(c, bxx, yb - hh, bw, hh, fill=col)
+            text(c, bxx - 0.3, yb - hh - 0.38, bw + 0.6, 0.35, fmt(v), size=16, font=HEAD, italic=True, color=IVORY,
+                 align=PP_ALIGN.CENTER)
+            text(c, bxx - 0.3, yb + 0.08, bw + 0.6, 0.3, eras[j], size=10.5, color=STONE, align=PP_ALIGN.CENTER)
+        line(c, x + 0.1, yb, x + 3.45, yb, color=STONE_DIM, width=1)
+
+    c.click()
+    text(c, xs[0], 1.75, cw, 0.6, "Germany, France, Spain and Italy's share of all spending", size=14, color=IVORY, line=1.05)
+    vbars(xs[0], [52, 53, 39], 60, lambda v: f"{v}%", [STONE, STONE, OLIVE])
+    c.click()
+    text(c, xs[1], 1.75, cw, 0.6, "Net transfer balance, €bn: from payers to earners", size=14, color=IVORY, line=1.05)
+    zx, kk = xs[1] + 1.55, 2.6
+    line(c, zx, 2.7, zx, 5.4, color=STONE_DIM, width=1)
+    for j, (lab, v, col) in enumerate([("Germany 2015–19", -0.08, STONE), ("Germany 2022–26", 0.57, OLIVE),
+                                       ("Spain 2015–19", -0.15, STONE), ("Spain 2022–26", 0.39, OLIVE)]):
+        y = 2.85 + j * 0.62 + (0.15 if j >= 2 else 0)
+        w = abs(v) * kk
+        rect(c, zx if v > 0 else zx - w, y, w, 0.36, fill=col)
+        text(c, xs[1] - 0.1, y - 0.33, 1.6, 0.3, lab, size=10.5, color=STONE)
+        text(c, zx + (w if v > 0 else 0) + 0.1, y - 0.02, 1.0, 0.4, f"{v:+.2f}".replace("-", "−"), size=15,
+             font=HEAD, italic=True, color=IVORY, anchor=MSO_ANCHOR.MIDDLE)
+    c.click()
+    text(c, xs[2], 1.75, cw, 0.6, "Share of South America's sales that go straight to England", size=14, color=IVORY, line=1.05)
+    vbars(xs[2], [11, 11, 32], 40, lambda v: f"{v}%", [STONE, STONE, OLIVE])
+    c.click()
+    text(c, MX, 5.95, W - 2 * MX, 0.6, [[("Middlemen (betweenness): ", {"color": STONE, "font": BODY, "italic": False, "size": 14}),
+                                         ("No. 1 went from Juventus, a rich club, to Benfica, a selling club.", {})]],
+         size=20, font=HEAD, italic=True, color=OLIVE)
+    footnote(c, "Shares of all paid transfer fees in each period · middlemen = top 10% by betweenness")
+    notes(c, """
+And when the money came back, it flowed differently.
+[click] Germany, France, Spain and Italy went from half of all spending to 39 percent.
+[click] Germany and Spain turned from payers into earners.
+[click] England now buys straight from South America: a third of its sales, up from a tenth.
+[click] And with betweenness, the top middleman went from Juventus, a rich club, to Benfica, a selling club.
+""")
+
+
+def s14d_covid_why(c):
+    kicker(c, "RQ2 · What changed after COVID?")
+    headline(c, "Why? My reading of it")
+    reasons = [("1", "COVID emptied the stadiums.", "Clubs without England's TV money had to sell to survive. Barcelona is the famous case."),
+               ("2", "England kept spending, under new rules.", "Since 2021 (Brexit), English clubs need work-permit points for "
+                "foreign signings and cannot sign EU players under 18."),
+               ("3", "So England skips rungs.", "It buys directly from the stepping stones and even South America. "
+                "The rich middlemen lost their in-between role; the selling clubs took it over.")]
+    for k, (n_, h_, b_) in enumerate(reasons):
+        c.click()
+        y = 1.95 + k * 1.45
+        text(c, MX, y - 0.1, 0.8, 1.0, n_, size=48, font=HEAD, italic=True, color=OLIVE)
+        text(c, MX + 0.9, y, 11, 0.5, h_, size=25, font=HEAD, italic=True)
+        text(c, MX + 0.9, y + 0.55, 11, 0.7, b_, size=14.5, color=STONE, line=1.1)
+    footnote(c, "The data shows when the network changed, not why: these reasons are my interpretation, using football context outside the data")
+    notes(c, """
+Why? The data shows when, not why, so this is my reading.
+[click] COVID emptied the stadiums: clubs without England's TV money had to sell.
+[click] England kept spending, under new Brexit rules for foreign signings.
+[click] So England skips rungs, and the selling clubs became the middlemen.
 """)
 
 
 def s15_homophily(c):
-    kicker(c, "RQ3 · Why do two clubs trade?")
+    kicker(c, "RQ3 · Using homophily")
     headline(c, "Birds of a feather: clubs trade at home")
-    groups = [("Same country", "counting transfers", 0.347, 0.073), ("Same country", "counting euros", 0.314, 0.090),
-              ("Same league", "counting transfers", 0.273, 0.063)]
+    groups = [("Same country", "counting transfers", 0.347, 0.073), ("Same country", "counting euros", 0.314, 0.090)]
     lx, bx, bw, vmax = MX, MX + 2.3, 4.6, 0.36
     text(c, bx, 1.75, 6, 0.3, [[("■ ", {"color": OLIVE}), ("real market    ", {}), ("■ ", {"color": STONE_DIM}),
                                ("if partners were random (200 shuffles)", {})]], size=12, color=STONE)
     for g, (h_, sub, real, rnd) in enumerate(groups):
         c.click()
-        y = 2.25 + g * 1.4
+        y = 2.35 + g * 1.6
         text(c, lx, y, 2.15, 0.4, h_, size=17, font=HEAD, italic=True, align=PP_ALIGN.RIGHT)
         text(c, lx, y + 0.38, 2.15, 0.3, sub, size=11.5, color=STONE, align=PP_ALIGN.RIGHT)
         for j, (v, col) in enumerate([(real, OLIVE), (rnd, STONE_DIM)]):
@@ -988,21 +929,19 @@ def s15_homophily(c):
     big_stat(c, 9.5, 4.2, 3.3, "Slowly falling", "country assortativity 0.33 (2015) → 0.23 (2025): still far from "
              "random, which would be 0", vsize=26, vcolor=IVORY, gap=0.55)
     notes(c, """
-[0:00 – 0:00]
-RQ3: what makes two clubs trade? First, homophily: birds of a feather.
-[click] Thirty-five percent of paid transfers stay within one country. If I shuffle who bought each player two hundred times, only seven.
-[click] Counted in euros it is 31 against 9: the expensive deals cross borders more often.
-[click] The same holds for leagues.
-[click] So five times more same-country deals than chance.
-[click] The preference is slowly falling, but still far from random.
+What makes two clubs trade? I used homophily: do similar clubs trade with each other?
+[click] Thirty-five percent of transfers stay in one country. If partners were random, it would be seven.
+[click] Counting euros, 31 against 9: big money crosses borders more.
+[click] That is five times more than chance.
+[click] Slowly falling, but still far from random.
 """)
 
 
 def s16_prediction(c):
-    kicker(c, "RQ3 · Prediction")
+    kicker(c, "RQ3 · Can we predict the next deal?")
     headline(c, "Who trades next? 71× better than guessing")
-    text(c, MX, 1.85, 11.5, 0.4, "Learn from 2015–22, then guess which pairs of clubs trade in 2022–26 (logistic regression).",
-         size=14, color=STONE)
+    text(c, MX, 1.85, 11.5, 0.4, "Learn from 2015–22, then guess which pairs of clubs trade in 2022–26, "
+         "using network clues: shared partners, club size, same country, past trades.", size=14, color=STONE)
     c.click()
     hbars(c, MX, 2.6, 3.3, 3.0, [("model's top 1,000 pairs", 261)], 261, bar_h=0.62, fmt=lambda v: f"{v} traded",
           label_size=15, value_size=20)
@@ -1014,74 +953,38 @@ def s16_prediction(c):
     c.click()
     big_stat(c, MX, 4.75, 5.5, "82%", "of the real deals were between clubs that had never traded before: "
              "the model is not just repeating the past", vsize=40, lsize=13.5)
-    big_stat(c, 6.9, 4.75, 5.5, "0.91", "ROC-AUC: pick a real pair and a non-pair, and the model ranks the real one "
-             "higher 91% of the time", vsize=40, lsize=13.5, vcolor=IVORY)
+    big_stat(c, 6.9, 4.75, 5.5, "Same country", "(or league) is the clue it cannot do without: hide it and the model loses 20% of "
+             "its quality. Homophily again.", vsize=40, lsize=13.5, vcolor=IVORY)
+    footnote(c, "Logistic regression · quality = average precision on 2022–26")
     notes(c, """
-[0:00 – 0:00]
-Can we predict who trades next? A logistic regression learns from 2015 to 2022 and guesses the pairs that trade in the next four seasons.
-[click] Of its top thousand pairs, 261 really traded.
+If clubs trade with their own kind, can I predict the next deal? I trained a model on the network up to 2022.
+[click] Of its thousand most likely pairs, 261 really traded.
 [click] At random: about four.
-[click] Seventy-one times better than guessing,
-[click] and mostly new pairs, not repeats.
-""")
-
-
-def s16b_clues(c):
-    kicker(c, "RQ3 · Which clue matters?")
-    headline(c, "Which clue matters most?")
-    alone = [("Shared trading partners", 0.65), ("Club size (money in and out)", 0.62), ("Traded before", 0.29),
-             ("Same country or league", 0.28), ("Prestige gap (PageRank)", 0.05)]
-    hide = {"Shared trading partners": 0.003, "Club size (money in and out)": 0.075, "Traded before": 0.03,
-            "Same country or league": 0.20, "Prestige gap (PageRank)": 0.0}
-    c.click()
-    text(c, MX, 1.8, 5.5, 0.6, ["USING ONLY THIS CLUE", "% of the full model's quality"], size=10.5, color=OLIVE, spacing=1.5)
-    hbars(c, MX, 2.55, 2.7, 2.4, alone, 0.65, bar_h=0.4, gap=0.3, fmt=lambda v: f"{v:.0%}", label_size=13,
-          value_size=15)
-    c.click()
-    text(c, 6.95, 1.8, 5.5, 0.6, ["HIDING THIS CLUE", "% of quality lost"], size=10.5, color=STONE, spacing=1.5)
-    hbars(c, 6.95, 2.55, 2.7, 2.4, [(k, hide[k]) for k, _ in alone], 0.20, bar_h=0.4, gap=0.3,
-          fmt=lambda v: f"{v:.1%}" if 0 < v < 0.01 else f"{v:.0%}", colors=[STONE] * 5, label_size=13, value_size=15)
-    c.click()
-    text(c, MX, 6.15, 11.8, 0.6, [[("Shared partners and size are the best clues on their own. ", {"color": OLIVE}),
-                                   ("Same country is the one nothing else can replace. ", {"color": IVORY}),
-                                   ("Prestige adds nothing.", {"color": STONE})]], size=17, font=HEAD, italic=True)
-    footnote(c, "Quality = average precision on 2022–26 · full model 0.099 · each clue group added alone, or removed from the full model")
-    notes(c, """
-[0:00 – 0:00]
-Which clues matter?
-[click] Used alone, shared partners and club size are the best: almost two thirds of the full model.
-[click] But hide them and little is lost, because they overlap. Hide same country, and the model loses the most: twenty percent.
-[click] So same country is the clue nothing else can replace. Prestige adds nothing.
+[click] Seventy-one times better than guessing.
+[click] Mostly brand-new pairs, and the clue it cannot do without is same country: homophily again.
 """)
 
 
 def s17_close(c):
     kicker(c, "What I found")
-    headline(c, "Players climb. Money falls.")
-    ladder(c)
-    c.click()
-    rung_value(c, 0, "−€5.0bn", "the top pays", earn=False)
-    rung_value(c, 2, "+€3.3bn", "the middle catches it", big=True)
-    text(c, MX, 4.1, 2.6, 1.4, [[("RQ1  ", {"color": OLIVE, "font": BODY, "size": 11, "italic": False, "spacing": 2}),
-                                 ("The middle rungs profit. Not more unequal.", {})]],
-         size=17, font=HEAD, italic=True, line=1.05)
-    c.click()
-    saudi_branch(c)
-    c.click()
-    text(c, VAL_X, RUNG_Y[2] + 0.45, 2.75, 0.7, [[("RQ2  ", {"color": OLIVE, "font": BODY, "size": 11, "italic": False, "spacing": 2}),
-                                                 ("Middlemen live on the middle rungs, and it pays.", {})]],
-         size=15, font=HEAD, italic=True, line=1.05)
-    c.click()
-    text(c, VAL_X, RUNG_Y[3] + 0.05, 2.75, 0.9, [[("RQ3  ", {"color": OLIVE, "font": BODY, "size": 11, "italic": False, "spacing": 2}),
-                                                 ("Clubs trade at home, and the next deal is predictable.", {})]],
-         size=15, font=HEAD, italic=True, line=1.05)
+    headline(c, "Three network ideas, three answers")
+    rows = [("PAGERANK", "England is the top of the ladder and pays €5.0bn. The stepping stones catch €3.3bn. "
+             "And it is not getting more unequal."),
+            ("BETWEENNESS", "Behind the passion, a resale business worth €9.5bn, run by selling clubs in the middle. "
+             "COVID pushed the middlemen further down the ladder."),
+            ("HOMOPHILY", "Clubs trade with their own kind, 5× more than chance, so the next deal is predictable: "
+             "71× better than guessing.")]
+    for k, (lab, body) in enumerate(rows):
+        c.click()
+        y = 2.05 + k * 1.5
+        line(c, MX, y, W - MX, y, color=STONE_DIM, width=1)
+        text(c, MX, y + 0.3, 2.6, 0.4, lab, size=13, color=OLIVE, spacing=2.5)
+        text(c, MX + 2.8, y + 0.2, W - 2 * MX - 2.8, 1.2, body, size=22, font=HEAD, italic=True, line=1.08)
     notes(c, """
-[0:00 – 0:00]
-So, back to the ladder.
-[click] Players climb, money falls, and the middle rungs catch it. England pays. And among clubs, it is not getting more unequal.
-[click] Saudi money was a dead end on the side.
-[click] The middlemen live on the middle rungs, and it pays.
-[click] And the next deal is predictable: shared partners, size, and above all the same country.
+So, what did I find?
+[click] With PageRank: England is the top of the ladder and pays, the stepping stones catch the money, and it is not getting more unequal.
+[click] With betweenness: behind the passion there is a resale business, run by the selling clubs in the middle, and COVID pushed it further down the ladder.
+[click] With homophily: clubs trade with their own kind, so the next deal is predictable.
 """)
 
 
@@ -1096,7 +999,6 @@ def s18_end(c):
     line(c, MX, 5.0, MX + 0.45, 5.0, color=OLIVE, width=2)
     text(c, MX, 5.15, 6, 0.4, "Thank you. Questions?", size=20, color=IVORY, spacing=1)
     notes(c, """
-[9:49 – 9:56]
 Players climb. Money falls.
 [click] And the middle rungs catch it.
 [click] Thank you, I'm happy to take questions.
@@ -1106,13 +1008,12 @@ Players climb. Money falls.
 # one slide per chapter; each chapter plays its scenes in order
 CHAPTERS = [
     ("cover", True, [s01_cover]),
-    ("the ladder", False, [s02_picture, s03_questions, s04_network, s05_theory]),
-    ("RQ1 shape", False, [s06_routes, s07_structure]),
-    ("RQ1 who profits", False, [s08_who_profits, s08b_countries, s09_clubs]),
-    ("RQ1 unequal and Saudi", False, [s10_inequality, s10b_leagues, s11_saudi, s11b_saudi_dead_end]),
-    ("RQ2 roles and middlemen", False, [s12_roles, s13_middlemen, s13b_middlemen_pay]),
-    ("RQ2 Dortmund", False, [s14_dortmund, s14b_dortmund_eras]),
-    ("RQ3", False, [s15_homophily, s16_prediction, s16b_clues]),
+    ("the idea", False, [s02_picture, s03_questions]),
+    ("the network", False, [s04_network, s04b_whole]),
+    ("RQ1 who sits where", False, [s06_routes, s07_structure, s08_who_profits, s09b_england, s10_inequality]),
+    ("RQ2 the business", False, [s13_middlemen, s12b_business, s14_dortmund]),
+    ("RQ2 after COVID", False, [s14a_covid_dip, s14c_covid_what, s14d_covid_why]),
+    ("RQ3", False, [s15_homophily, s16_prediction]),
     ("close", False, [s17_close, s18_end]),
 ]
 
@@ -1123,7 +1024,7 @@ def chapter(c, scenes, slide_no):
     for k, fn in enumerate(scenes):
         c.scene()
         if k == 0:          # a chapter opens with its first piece already shown, except the two ladder reveals
-            c.absorb = fn not in (s02_picture, s17_close)
+            c.absorb = fn is not s02_picture
         absorbed = c.absorb
         n_before = len(c.notes)
         fn(c)

@@ -1,7 +1,7 @@
 # Beginner's guide to the project
 
-The whole project explained from scratch, in the same order as the slides.
-It only covers the methods that are on the slides. For short answers to likely Q&A questions, see [qa_prep.md](qa_prep.md).
+The whole project explained from scratch, roughly in the order of the slides.
+The talk tells one story with three network ideas (PageRank, betweenness, homophily). Some sections here (small world, communities, k-means roles, Saudi detail, which clue matters) are background that was cut from the slides but can come up in questions. For short answers to likely Q&A questions, see [qa_prep.md](qa_prep.md).
 
 ---
 
@@ -83,10 +83,10 @@ The data comes from **Transfermarkt**, a public football website, through a free
 
 ## 3b. A few facts about the network
 
+- **What it covers:** the transfer market around Europe's top leagues: the 14 leagues in the data plus every club they trade with (1,476 clubs from 32 countries). Not the whole world market.
+- **The whole network in one picture** (slide 3): each dot is a club (bigger = more money moved), each line a link (thicker = bigger fees). The big, heavily linked clubs sit in the centre; talent comes in from the edges.
 - The six biggest routes between leagues all lead **into England**. German clubs alone sold players to English clubs for €2.8bn.
-- The record transfer: **Neymar**, Barcelona → PSG, €222m (2017).
-- **Benfica** has the most trading partners of any club: 127.
-- **Salzburg → Leipzig**: 11 players, €193m. Both are owned by Red Bull, and you can see it in the network.
+- **Using PageRank:** 6 of the 10 most prestigious clubs in 2022–26 are English (13 of the top 20). That is why England is the top of the ladder.
 
 ## 4. RQ1: Who profits, and is it getting more unequal?
 
@@ -124,6 +124,8 @@ The measure is simple: the **top-10 share**, the percentage of all spending done
 - **Answer:** a big new buyer at the edge, but not a new structure.
 
 ### d) Is it a "small world"?
+
+**On the slides this is the "one market" part.** The comparison uses an **Erdős–Rényi random network**: the same number of clubs and links as the real market, but every link placed by chance. It is a yardstick. Whatever the real market shares with it is just what any network of that size would have; only the differences count as real patterns. Result: two real clubs are 4.3 transfers apart, random ones 4.5, so the market is one connected ladder, not separate regional markets.
 
 A small world has two properties:
 
@@ -198,6 +200,15 @@ Roles also change: a Core hub stays a Core hub 83% of the time, but 32 of 43 Pur
 
 The clubs with the highest betweenness, the bridges, are **developing clubs** like Benfica, Feyenoord and Shakhtar, not the richest ones. They buy from one region and sell to another.
 
+### d2) Behind the passion: a resale business
+
+Clubs don't only buy players to win trophies. Look at every player a club **bought for a fee and later sold on** (notebook 06):
+
+- **3,698 players**, bought for **€25.7bn** and sold for **€35.3bn**: **€9.5bn more** than they cost. Typically kept about 2 years and sold for a third more.
+- Per €1 paid, the money back depends on the rung: **stepping stones €2.16**, elsewhere €1.51, rest of the Big-5 €1.36, **England €1.10**. (Careful: this is money back, not the share of players sold at a profit. At the stepping stones 65% of players were sold for more than they cost; a few huge sales are what double the money.)
+- So the business model "find talent, buy cheap, develop, sell up the ladder" is real, and the stepping stones are best at it.
+- **Careful:** these are fees only. Wages, training and agent costs are not in the data, so it is not "profit". Academy players (bought for €0) are not counted, so the real business is even bigger.
+
 ### e) Does being a broker pay?
 
 Compare the top-10% clubs by betweenness (the brokers) with everyone else, using net transfer income:
@@ -207,9 +218,22 @@ Compare the top-10% clubs by betweenness (the brokers) with everyone else, using
 
 ### f) Dortmund
 
-- **A very profitable seller.** The 61 players Dortmund sold brought €1,059m; it had paid €472m for them, so about **€587m profit**. Dembélé €35m → €148m, Bellingham €30m → €127m, Pulisic and Gittens from the academy.
+- **A very profitable seller.** The 61 players Dortmund sold brought €1.06bn; it had paid €0.47bn for them, so about **€587m profit**. Dembélé €35m → €148m, Bellingham €30m → €127m, Pulisic and Gittens from the academy.
 - **But a broker only before COVID** (betweenness rank 17). Today it is rank 152: it buys mostly from other German clubs and sells to England, and those clubs also trade with England directly, so it is the last step before the top, not a bridge between regions.
 - Lewandowski isn't in the data as a sale: he left on a free transfer in 2014, before the data starts.
+
+### g) What changed after COVID, and why?
+
+First, something strange: **clubs stopped spending**. The market grew every season up to €7.1bn (2019/20), then fell to €4.4bn in 2020/21. Germany, France, Spain and Italy halved their spending in one season (€4.3bn → €2.1bn), while England barely slowed (€1.8bn → €1.5bn). When the money came back it was bigger than ever (€10.9bn in 2025/26), and England led the return (44% of all fees in 2022/23).
+
+Then the ladder changed shape (before COVID 2015–19 → today 2022–26):
+
+- Germany, France, Spain and Italy paid **52%** of all fees; now **39%**.
+- **Germany and Spain turned from payers into earners.**
+- **32%** of South America's sales now go straight to England (was 11%).
+- The No. 1 middleman changed from **Juventus to Benfica**; the typical middleman's income from +€5m to **+€54m**.
+
+Why (this is **your interpretation**, the data only shows when): COVID emptied stadiums, so clubs without England's TV money had to sell; English clubs kept spending, under post-Brexit rules from 2021 (work-permit points, no EU signings under 18); so England buys directly from lower rungs, and the selling clubs took over the middleman role.
 
 ---
 
@@ -225,6 +249,13 @@ Compare the top-10% clubs by betweenness (the brokers) with everyone else, using
 To get the "by chance" number, the buyers were randomly shuffled 200 times while keeping each club's number of deals the same. This is the **random baseline**: what the market would look like if nobody had any preference.
 
 So same-country trade is about **5× more common than chance**. The **assortativity coefficient** r says the same thing as one number, where 0 means random and 1 means only domestic: 0.30 when you count transfers, and 0.21 when you weight them by fee. The lower number for fees means **big-money deals are more international**. It is slowly falling (0.33 → 0.23), but it stays far above random.
+
+### a2) Patterns that repeat (background, not on the slides)
+
+- **One rung at a time:** 2 moves up the ladder for every move down (3.5:1 in money); 73% of upward moves climb exactly one rung; the median fee doubles on the way up (€7m vs €3.5m going down).
+- **Pipelines:** a quarter of paid transfers are between two clubs that trade again. Same owners (Salzburg → Leipzig; Watford → Udinese), partner clubs (Roma → Sassuolo), small to big (Brighton → Chelsea, 6 players, €270m).
+- **England first:** the top foreign buyer for Germany (56%), France (44%), the Netherlands (39%), Portugal, Belgium and Brazil. Austria sells mostly to Germany, Argentina to Italy.
+- **A fixed calendar:** 69% of paid transfers in July–August, 18% in January.
 
 ### b) Predicting future transfers
 
@@ -271,10 +302,10 @@ The two tests answer different questions:
 
 ## 7. The whole story in five sentences (your conclusion)
 
-1. **Who profits:** players climb the ladder and money falls; the **middle rungs catch it** (Portugal, the Netherlands, Belgium: +€3.3bn in 2022–26; Benfica, Ajax, Salzburg). England pays. Among clubs it is **not more unequal**.
+1. **Who profits:** players climb the ladder and money falls. **England is the engine**: it pays (−€5.0bn in 2022–26), funded by TV, sponsor and prize money outside the network, and that buys it the world's talent. The **stepping stones catch the money** (Portugal, the Netherlands, Belgium: +€3.3bn; Benfica, Ajax, Salzburg). Among clubs it is **not more unequal**.
 2. **Saudi money** added a big buyer that pays Europe's top clubs, but it is a dead end and did **not change the structure**.
-3. Clubs fall into **four roles**. Today's brokers are **selling clubs, and brokerage pays**. Dortmund sells at a big profit but is a broker only before COVID.
-4. Transfers are driven by **who you already know** (shared partners), **how big you are**, and **where you are** (same country). The same-country preference is the one that nothing else can replace.
+3. **Behind the passion, a resale business** (+€9.5bn on players bought and sold on; stepping stones double their money). Today's middlemen are **selling clubs, and it pays**. The shift happened **after COVID**. Dortmund sells at a big profit but is a middleman only before COVID.
+4. Transfers are driven by **who you already know** (shared partners), **how big you are**, and **where you are** (same country), and they follow **repeating patterns**: one rung at a time, fixed pipelines, England first, a fixed calendar. The same-country preference is the one that nothing else can replace.
 5. **The method lesson:** network numbers depend on network size, so always compare against a **fair random baseline**.
 
 ---
